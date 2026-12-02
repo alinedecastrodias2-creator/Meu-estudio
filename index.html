@@ -417,6 +417,26 @@ h1{font-weight:800}
     <div class="diff"><span class="dl">Dificuldade da edição <span class="req">(obrigatório)</span></span><div class="dgrp" data-diff="editLevel"><button type="button" class="dbox" data-level="facil" aria-pressed="false"><i></i>Fácil</button><button type="button" class="dbox" data-level="medio" aria-pressed="false"><i></i>Médio</button><button type="button" class="dbox" data-level="dificil" aria-pressed="false"><i></i>Difícil</button></div></div>
     <div class="field"><label for="f_hook">Gancho (primeiros 3 segundos)</label><input id="f_hook" maxlength="200">
       <div class="row"><button class="btn small btn-blue" type="button" id="f_savehook">Guardar este gancho no banco</button><button class="btn small btn-green" type="button" id="f_valid">Ganchos validados</button></div></div>
+    <details id="hookChk">
+      <summary>Checklist do gancho <span class="pill" id="hookChkN">0 de 5</span></summary>
+      <div class="inner">
+        <div class="check"><input type="checkbox" id="hc1" disabled><label for="hc1" id="hc1l">Começa direto, sem "oi gente" nem apresentação</label></div>
+        <div class="check"><input type="checkbox" id="hc2" disabled><label for="hc2" id="hc2l">Cabe como manchete na tela (até 8 palavras)</label></div>
+        <div class="check"><input type="checkbox" id="hc3" data-man="1"><label for="hc3">Promete algo claro (o vídeo precisa cumprir)</label></div>
+        <div class="check"><input type="checkbox" id="hc4" data-man="1"><label for="hc4">Texto do gancho aparece na tela (muita gente assiste sem som)</label></div>
+        <div class="check"><input type="checkbox" id="hc5" data-man="1"><label for="hc5">Primeiro quadro tem rosto, movimento ou contraste</label></div>
+        <span class="hint">Os dois primeiros itens são conferidos sozinhos conforme você escreve o gancho. Os outros três você marca.</span>
+      </div>
+    </details>
+    <details id="ctaBox">
+      <summary>Fechamento que gera envio</summary>
+      <div class="inner">
+        <div class="field"><label for="cta_who">Quem precisa ver esse vídeo?</label><input id="cta_who" maxlength="80" placeholder="Ex.: amiga que vive no &quot;estudo amanhã&quot;"></div>
+        <div class="row" style="margin-bottom:10px"><button class="btn small primary" type="button" id="cta_go">Sugerir fechamentos</button></div>
+        <div id="cta_list" class="list"></div>
+        <span class="hint">Pedir que a pessoa mande para alguém específico funciona melhor do que "curta e siga". Toque em uma opção para colocar no fim do roteiro.</span>
+      </div>
+    </details>
     <div class="field"><label for="f_script">Descrição e roteiro</label>
       <div class="gen" id="genBox">
         <label for="f_ctx" class="mini">Contexto do vídeo</label>
@@ -1176,7 +1196,7 @@ h1{font-weight:800}
     editingId=id; var it=items[id]||(draftItem&&draftItem.id===id?draftItem:null); if(!it) return;
     fillThemeList();
     $("#f_title").value=it.title; $("#f_format").value=it.format; $("#f_status").value=it.status; showDup();
-    $("#f_theme").value=it.theme; $("#f_hook").value=it.hook; if(typeof syncHookBtn==="function") syncHookBtn(); $("#f_script").value=it.script; $("#f_ctx").value=it.ctx||""; genReset(); $("#f_script").dataset.had=(it.script||"").trim()?"1":""; $("#f_tpl").selectedIndex=0;
+    $("#f_theme").value=it.theme; $("#f_hook").value=it.hook; if(typeof syncHookBtn==="function") syncHookBtn(); if(typeof updateHookChk==="function"){ Array.prototype.forEach.call(document.querySelectorAll("#hookChk [data-man]"),function(c){c.checked=false;}); updateHookChk(); } if($("#cta_list")){ $("#cta_list").innerHTML=""; $("#cta_who").value=""; } $("#f_script").value=it.script; $("#f_ctx").value=it.ctx||""; genReset(); $("#f_script").dataset.had=(it.script||"").trim()?"1":""; $("#f_tpl").selectedIndex=0;
     $("#f_rec").value=it.recordAt; $("#f_recdur").value=it.duration; $("#f_edit").value=it.editAt; $("#f_editdur").value=it.editDuration; $("#f_pub").value=it.publishAt;
     $("#f_sync").checked=it.sync; $("#batchNote").style.display=it.batchId?"block":"none";
     $("#f_caption").value=it.caption; $("#f_tags").value=it.hashtags; updateCounters();
@@ -2215,6 +2235,34 @@ h1{font-weight:800}
     b.textContent=on?"Gancho guardado no banco":"Guardar este gancho no banco";
   }
   $("#f_hook").addEventListener("input",syncHookBtn);
+  /* checklist do gancho: 2 itens automáticos + 3 manuais */
+  function updateHookChk(){
+    var tx=$("#f_hook").value.trim();
+    var words=tx?tx.split(/\s+/).length:0;
+    var intro=/^\s*(oi|ol[aá]|e a[ií]|fala|gente|pessoal|galera|bom dia|boa tarde|boa noite|hoje (eu )?(vou|vamos)|nesse v[ií]deo|neste v[ií]deo|vou (te )?(falar|mostrar|contar))\b/i.test(tx);
+    $("#hc1").checked=!!tx&&!intro; $("#hc2").checked=words>0&&words<=8;
+    $("#hc1l").textContent=tx&&intro?'Tem introdução no começo: corte e comece pelo mais interessante':'Começa direto, sem "oi gente" nem apresentação';
+    $("#hc2l").textContent=words>8?"Longo para manchete ("+words+" palavras): tente até 8":"Cabe como manchete na tela (até 8 palavras)";
+    var n=0; for(var i=1;i<=5;i++) if($("#hc"+i).checked) n++;
+    $("#hookChkN").textContent=n+" de 5";
+  }
+  $("#f_hook").addEventListener("input",updateHookChk);
+  Array.prototype.forEach.call(document.querySelectorAll("#hookChk [data-man]"),function(c){c.addEventListener("change",updateHookChk);});
+  /* fechamento que gera envio */
+  $("#cta_go").addEventListener("click",function(){
+    var w=$("#cta_who").value.trim()||"quem precisa ouvir isso";
+    var opts=["Manda esse vídeo pra "+w+".","Isso aqui é um favor pra "+w+": envia agora.","Recibo pra "+w+": \"te falei\". Manda no direct.","Envia pra "+w+" e me conta o que achou."];
+    var box=$("#cta_list"); box.innerHTML="";
+    opts.forEach(function(t){
+      var b=document.createElement("button"); b.type="button"; b.className="btn"; b.style.textAlign="left"; b.textContent=t;
+      b.addEventListener("click",function(){
+        var cur=$("#f_script").value.trim();
+        $("#f_script").value=(cur?cur+"\n\n":"")+"Fechamento: "+t;
+        $("#f_script").dispatchEvent(new Event("input",{bubbles:true})); toast("Fechamento colocado no fim do roteiro.");
+      });
+      box.appendChild(b);
+    });
+  });
   $("#f_script").addEventListener("input",function(){
     var has=!!this.value.trim();
     if(has&&!this.dataset.had&&$("#f_status").value==="ideia") $("#f_status").value="pendente";
