@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -630,7 +630,7 @@ table.pl td{text-align:center;padding:0}
   <button type="button" data-grp="instagram" data-sec="metricas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram<span class="sbadge" id="cmBadge" hidden></span></button>
   <button type="button" data-grp="biblioteca" data-sec="ideias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h4v16H5a1 1 0 0 1-1-1zM9 4h4v16H9zM14.5 5.2l3.8-1 3 14.6-3.8 1z"/></svg>Biblioteca</button>
   <div class="sgrp">Conta</div>
-  <button type="button" data-sec="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Perfil e aparência</button>
+  <button type="button" data-sec="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Perfil</button>
   <button type="button" data-sec="lixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Lixo</button>
 </aside>
 <div class="side-scrim" id="sideScrim"></div>
@@ -2317,7 +2317,7 @@ table.pl td{text-align:center;padding:0}
     function tx(id,label,val,rows,ph){return '<div class="f"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" rows="'+rows+'" placeholder="'+esc(ph||"")+'">'+esc(val||"")+'</textarea></div>';}
     var cur=getTheme();
     var h='<h2 class="sec" style="margin-top:6px">Sincronizar site e aplicativo</h2><div class="row"><button class="btn primary" id="syncNow" type="button">Sincronizar agora</button></div><div class="info" id="syncCal">'+esc(syncMsg||"Ainda não sincronizado nesta sessão.")+'</div>';
-    h+=ghUiHtml(); h+=logoHtml(p); h+='<h2 class="sec">Aparência</h2><div class="row" style="margin-bottom:8px">'+[["auto","Automático"],["light","Claro"],["dark","Escuro"]].map(function(t){return '<button type="button" class="btn'+(cur===t[0]?" primary":"")+'" data-themeset="'+t[0]+'" aria-pressed="'+(cur===t[0])+'">'+t[1]+'</button>';}).join("")+'</div>';
+    h+=ghUiHtml(); h+=logoHtml(p);
     h+='<h2 class="sec">Meu perfil</h2><div class="inl">';
     h+='<div class="f"><label for="p_handle">Seu perfil no Instagram</label><input id="p_handle" value="'+esc(p.handle||"")+'" placeholder="@seuperfil" maxlength="60"></div>';
     h+=tx("p_niche","Nicho e assuntos do perfil",p.niche,3,"Sobre o que você fala e o que torna o seu perfil diferente")+tx("p_audience","Quem assiste",p.audience,2,"Idade, interesses, o que a pessoa quer resolver")+tx("p_tone","Tom de voz",p.tone,2,"Ex.: leve, direto, didático, com humor")+tx("p_pillars","Temas recorrentes",p.pillars,2,"Ex.: dicas de estudo, rotina, bastidores")+tx("p_editing","Meu estilo de edição",p.editing,2,"Ex.: cortes rápidos, legenda grande na tela, trilha, zoom, B-roll")+tx("p_routine","Sua rotina de gravação e postagem",p.routine,3,"Dias e horários em que costuma gravar, editar e postar; quantos vídeos por semana")+tx("p_avoid","O que evitar",p.avoid,2,"Assuntos, palavras ou promessas que você não quer usar")+tx("p_examples","Exemplos do seu estilo",p.examples,3,"Cole uma legenda ou frase que represente bem o seu jeito de falar");
@@ -2878,10 +2878,11 @@ table.pl td{text-align:center;padding:0}
 
   /* tema e menu Mais */
   var THEMES=["auto","light","dark"], TLABEL={auto:"Tema: automático",light:"Tema: claro",dark:"Tema: escuro"};
-  function getTheme(){ try{ return localStorage.getItem("meu-estudio-theme4")||"light"; }catch(e){ return "light"; } }
-  function applyTheme(t){
-    if(t==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",t);
-    $("#themeBtn").textContent=TLABEL[t];
+  /* tema: sempre claro (o escuro dificulta a leitura) */
+  function getTheme(){ return "light"; }
+  function applyTheme(){
+    document.documentElement.setAttribute("data-theme","light");
+    var tb=$("#themeBtn"); if(tb) tb.hidden=true;
   }
   applyTheme(getTheme());
   $("#themeBtn").addEventListener("click",function(){
