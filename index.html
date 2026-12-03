@@ -619,6 +619,44 @@ table.pl td{text-align:center;padding:0}
 .pl-b{display:grid;grid-template-columns:150px 1fr 32px;gap:10px;align-items:center;font-size:.88rem}
 .pl-b b{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.pl-b{grid-template-columns:110px 1fr 28px}}
+/* ===== v6 ===== */
+.vz-ul{margin:0 0 6px;padding-left:20px;font-size:.92rem;line-height:1.5}
+.vz-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:600px){.vz-cols{grid-template-columns:1fr}}
+.vz-t{display:block;font-size:.85rem;margin:0 0 8px}
+.vz-cap{border-radius:12px;padding:8px 10px;margin:0 0 6px;background:#f6eef1;font-size:.86rem;font-weight:600}
+.vz-cap.top{background:#c8102e;color:#fff}
+.vz-cap span{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+.bk{display:grid;grid-template-columns:120px 1fr;gap:14px;border-radius:20px;padding:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow,none)}
+@media(max-width:520px){.bk{grid-template-columns:1fr}}
+.bk-cap{align-self:start;aspect-ratio:9/16;border-radius:14px;background:linear-gradient(160deg,#3a2a2e,#1c1416);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;color:#fff;font-family:var(--font-display);font-weight:800;font-size:.82rem;line-height:1.2;word-break:break-word}
+.bk-cap span{background:#c8102e;border-radius:6px;padding:6px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bk-cap.sm{aspect-ratio:auto;display:inline-block;padding:8px 12px;margin:0 0 8px;background:#c8102e}
+@media(max-width:520px){.bk-cap{aspect-ratio:auto;padding:14px}}
+.bk-b h3{font-family:var(--font-display);font-size:1.1rem;margin:6px 0 4px;overflow-wrap:anywhere}
+.bk-hook{margin:0 0 6px;font-style:italic;color:var(--ink);overflow-wrap:anywhere}
+.bk-scr{white-space:pre-wrap;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.bk-b details{margin:6px 0 10px;box-shadow:none}
+.bk-rej{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bk-rej span{font-weight:600;font-size:.85rem;margin-right:4px}
+.aid{border:1.5px dashed var(--accent);border-radius:16px;padding:12px;margin:0 0 12px;background:var(--accent-soft)}
+.aid-h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:0 0 8px}
+.aid details{background:var(--card);box-shadow:none}
+.meta{border-radius:18px;padding:14px 16px;margin:0 0 14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow,none)}
+.meta-h{display:flex;gap:8px;align-items:baseline}
+.meta-h b{font-family:var(--font-display);font-size:1.5rem}
+.meta-h span{color:var(--ink-soft);font-size:.88rem}
+.meta-bar{display:flex;height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 6px}
+.meta-bar i{display:block;height:100%;background:var(--accent)}
+.meta-bar i.s{background:repeating-linear-gradient(135deg,rgba(240,33,90,.45) 0 6px,rgba(240,33,90,.2) 6px 12px)}
+.meta p{margin:0;font-size:.85rem;color:var(--ink-soft)}
+.qr{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.qr textarea,.hl textarea,.hl input{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.hl{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.hl-h{display:flex;gap:10px;align-items:center}
+.hl-h input{flex:1;font-weight:700}
+.hl-h span{font-size:.78rem;color:var(--ink-soft);white-space:nowrap}
+.hl-h span.late{color:var(--bad);font-weight:700}
 </style>
 </head>
 <body>
@@ -626,7 +664,7 @@ table.pl td{text-align:center;padding:0}
   <div class="sbrand"><span class="brand-logo" data-logo aria-hidden="true"></span>Meu Estúdio</div>
   <button type="button" data-grp="hoje" data-sec="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoje</button>
   <button type="button" data-grp="videos" data-sec="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2v8l-4-2"/></svg>Vídeos</button>
-  <button type="button" data-grp="criar" data-sec="criar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Criar</button>
+  <button type="button" data-grp="criar" data-sec="banco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Criar</button>
   <button type="button" data-grp="instagram" data-sec="metricas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram<span class="sbadge" id="cmBadge" hidden></span></button>
   <button type="button" data-grp="biblioteca" data-sec="ideias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h4v16H5a1 1 0 0 1-1-1zM9 4h4v16H9zM14.5 5.2l3.8-1 3 14.6-3.8 1z"/></svg>Biblioteca</button>
   <div class="sgrp">Conta</div>
@@ -720,6 +758,7 @@ table.pl td{text-align:center;padding:0}
       </div>
     </details>
     <div class="field"><label for="f_script">Descrição e roteiro</label>
+      <div id="aiDraftBox"></div>
       <div class="gen" id="genBox">
         <label for="f_ctx" class="mini">Contexto do vídeo</label>
         <textarea id="f_ctx" rows="3" maxlength="1500" placeholder="Como você quer que esse vídeo seja? Ex.: tom leve, mostrar a rotina de plantão, uns 40 segundos, terminar pedindo para salvar"></textarea>
@@ -1477,6 +1516,7 @@ table.pl td{text-align:center;padding:0}
     fillThemeList();
     fmtOptions(it.format); $("#f_title").value=it.title; $("#f_format").value=it.format; $("#f_status").value=it.status; showDup();
     $("#f_pillar").value=it.pillar||guessPillar(it)||"";
+    if(typeof renderAiDraft==="function") renderAiDraft(it);
     $("#f_theme").value=it.theme; $("#f_hook").value=it.hook; if(typeof syncHookBtn==="function") syncHookBtn(); if(typeof updateHookChk==="function"){ Array.prototype.forEach.call(document.querySelectorAll("#hookChk [data-man]"),function(c){c.checked=false;}); updateHookChk(); } if($("#cta_list")){ $("#cta_list").innerHTML=""; $("#cta_who").value=""; } $("#f_script").value=it.script; $("#f_ctx").value=it.ctx||""; genReset(); $("#f_script").dataset.had=(it.script||"").trim()?"1":""; $("#f_tpl").selectedIndex=0;
     $("#f_rec").value=it.recordAt; $("#f_recdur").value=it.duration; $("#f_edit").value=it.editAt; $("#f_editdur").value=it.editDuration; $("#f_pub").value=it.publishAt;
     $("#f_sync").checked=it.sync; $("#batchNote").style.display=it.batchId?"block":"none";
@@ -1516,7 +1556,7 @@ table.pl td{text-align:center;padding:0}
     var extra=["ideias","materiais","dificuldade","ganchos","inspiracao","perfil","lixo"];
     document.querySelectorAll("#bnav [data-sec], #side [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#menuBtn").setAttribute("aria-selected",String(extra.indexOf(sec)>=0));
-    var NAMES={hoje:"Hoje",criar:"Criar",comentarios:"Comentários",pilares:"Pilares",videos:"Vídeos",ideias:"Ideias",agenda:"Agenda",metricas:"Métricas",dificuldade:"Por dificuldade",ganchos:"Ganchos e Temas",inspiracao:"Datas especiais",materiais:"Materiais de apoio",perfil:"Meu perfil",lixo:"Lixo"};
+    var NAMES={hoje:"Hoje",criar:"Criar",comentarios:"Comentários",pilares:"Pilares",banco:"Banco de roteiros",voz:"Minha voz",perfilig:"Perfil do Instagram",respostas:"Respostas prontas",videos:"Vídeos",ideias:"Ideias",agenda:"Agenda",metricas:"Métricas",dificuldade:"Por dificuldade",ganchos:"Ganchos e Temas",inspiracao:"Datas especiais",materiais:"Materiais de apoio",perfil:"Meu perfil",lixo:"Lixo"};
     $("#topTitle").textContent=NAMES[sec]||"";
     document.querySelectorAll("#moreList [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#addArea").style.display = sec==="videos"?"block":"none";
@@ -2343,6 +2383,10 @@ table.pl td{text-align:center;padding:0}
     else if(sec==="criar") renderCriar();
     else if(sec==="comentarios") renderComentarios();
     else if(sec==="pilares") renderPilares();
+    else if(sec==="banco") renderBanco();
+    else if(sec==="voz") renderVoz();
+    else if(sec==="perfilig") renderPerfilIg();
+    else if(sec==="respostas") renderRespostas();
     else if(sec==="agenda") renderCalendar();
     else if(sec==="ganchos") renderHooks();
     else if(sec==="inspiracao") renderInspiracao();
@@ -3132,12 +3176,12 @@ table.pl td{text-align:center;padding:0}
   function igPersist(){ try{ localStorage.setItem(IGL_KEY,JSON.stringify(igLive)); }catch(e){} }
   async function igSaveRemote(){
     try{ if(typeof claude==="undefined") return; var db=await claude.use("db"); if(!db||!igLive) return;
-      await db.doc("iglive/current").set({at:igLive.at,followers:igLive.followers||0,rows:JSON.stringify(igLive.rows||[])}); }catch(e){}
+      await db.doc("iglive/current").set({at:igLive.at,followers:igLive.followers||0,rows:JSON.stringify(igLive.rows||[]),extra:JSON.stringify({newF:igLive.newF||[],flog:igLive.flog||{}})}); }catch(e){}
   }
   async function igLoadRemote(){
     try{ if(typeof claude==="undefined") return; var db=await claude.use("db"); if(!db) return;
       var s=await db.doc("iglive/current").get();
-      if(s&&s.exists){ var d=s.data()||{}; if(!igLive||(d.at||0)>(igLive.at||0)){ igLive={at:d.at||0,followers:d.followers||0,rows:JSON.parse(d.rows||"[]")}; igPersist(); if(loaded) render(); } }
+      if(s&&s.exists){ var d=s.data()||{}; if(!igLive||(d.at||0)>(igLive.at||0)){ var ex={}; try{ ex=JSON.parse(d.extra||"{}")||{}; }catch(e2){} igLive={at:d.at||0,followers:d.followers||0,rows:JSON.parse(d.rows||"[]"),newF:ex.newF||[],flog:ex.flog||{}}; igPersist(); if(loaded) render(); } }
     }catch(e){}
   }
   async function wData(srv,args){
@@ -3164,7 +3208,10 @@ table.pl td{text-align:center;padding:0}
       });
       var followers=(igLive&&igLive.followers)||0;
       try{ var u=await wData(srv,{connector:"instagram",fields:["followers_count"],date_preset:"last_1dT",reasoning:"número de seguidores para o painel do app"}); if(u[0]&&u[0].followers_count) followers=num(u[0].followers_count); }catch(e){}
-      igLive={at:Date.now(),followers:followers,rows:Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return a[1]<b[1]?1:-1;})};
+      var newF=(igLive&&igLive.newF)||[], flog=Object.assign({},(igLive&&igLive.flog)||{});
+      try{ var nf=await wData(srv,{connector:"instagram",fields:["date","follower_count"],date_preset:"last_30d",reasoning:"seguidores novos por dia para o gráfico do app"}); if(nf.length) newF=nf.filter(function(r){return r&&r.date;}).map(function(r){return [String(r.date).slice(0,10),num(r.follower_count)];}).sort(function(a,b){return a[0]<b[0]?-1:1;}); }catch(e){}
+      if(followers) flog[dayKey(new Date())]=followers;
+      igLive={at:Date.now(),followers:followers,newF:newF,flog:flog,rows:Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return a[1]<b[1]?1:-1;})};
       igPersist(); igSaveRemote();
       igSyncMsg=data.length?(data.length+(data.length===1?" post atualizado.":" posts atualizados.")):"Nenhum post novo no período.";
     }catch(e){
@@ -3210,6 +3257,7 @@ table.pl td{text-align:center;padding:0}
     var nextPub=O.filter(function(o){return o.kind==="pub"&&!o.done&&o.at>=nowS;})[0];
     var h='<p class="hj-hello">'+greet()+(profile.handle?", "+esc(profile.handle):"")+' · '+esc(capFirst(new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"numeric",month:"long"}).format(now)))+'</p>';
     h+=gravarHojeHtml();
+    h+=metaHtml();
     h+='<section class="hj-hero"><h2>'+(today.length?"Seu dia: "+today.length+(today.length===1?" tarefa":" tarefas"):"Nada marcado para hoje")+'</h2>';
     h+=today.length?'<div class="list">'+today.map(occRow).join("")+'</div>':'<div class="empty">Dia livre. Que tal gravar um vídeo pronto ou criar um roteiro novo?</div>';
     if(late.length) h+='<p style="position:relative;margin:12px 0 0;color:#ffb3be;font-size:.88rem"><b>'+late.length+(late.length===1?" atrasada":" atrasadas")+':</b> '+late.slice(0,3).map(function(o){return esc(KBYKEY[o.kind].label+" "+o.it.title);}).join(" · ")+'</p>';
@@ -3742,8 +3790,8 @@ table.pl td{text-align:center;padding:0}
   var GROUPS=[
     ["hoje",[["hoje","Hoje"]]],
     ["videos",[["videos","Lista"],["agenda","Agenda"],["dificuldade","Por dificuldade"]]],
-    ["criar",[["criar","Roteiro e legenda"],["ganchos","Ganchos e temas"]]],
-    ["instagram",[["metricas","Métricas"],["comentarios","Comentários"],["pilares","Pilares"]]],
+    ["criar",[["banco","Banco de roteiros"],["criar","Roteiro e legenda"],["ganchos","Ganchos e temas"],["voz","Minha voz"]]],
+    ["instagram",[["metricas","Métricas"],["perfilig","Perfil"],["comentarios","Comentários"],["respostas","Respostas prontas"],["pilares","Pilares"]]],
     ["biblioteca",[["ideias","Ideias"],["materiais","Materiais"],["inspiracao","Datas especiais"]]]
   ];
   function groupOf(s){ for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i][1].some(function(x){return x[0]===s;})) return GROUPS[i]; } return null; }
@@ -3828,6 +3876,241 @@ table.pl td{text-align:center;padding:0}
     }
     if((b=T.closest("[data-vrskip]"))){ profile.viralSkip=Object.assign({},profile.viralSkip||{}); profile.viralSkip[b.dataset.vrskip]=Date.now(); saveProfile(); render(); return; }
     if((b=T.closest("[data-plgo]"))){ crRefs=null; crIdea="Pilar: "+PNAME[b.dataset.plgo]+". Escolha um tema novo dentro deste pilar."; crTab="roteiro"; sec="criar"; render(); window.scrollTo(0,0); return; }
+  });
+
+  /* ================= v6: voz, banco de roteiros, roteiro automático, meta, respostas, perfil ================= */
+  var voiceCovers=null;
+  (function loadVoice(){
+    var t=0, iv=setInterval(async function(){
+      t++; if(typeof claude==="undefined"){ if(t>6) clearInterval(iv); return; }
+      clearInterval(iv);
+      try{ var db=await claude.use("db"); if(!db) return;
+        db.doc("voice/covers").onSnapshot(function(s){ if(s&&s.exists){ var d=s.data()||{}; var it=[]; try{ it=JSON.parse(d.items||"[]"); }catch(e){} voiceCovers={at:d.at||0,patterns:Array.isArray(d.patterns)?d.patterns.map(String):[],items:Array.isArray(it)?it:[]}; if(loaded&&(sec==="voz")) render(); } },function(){});
+      }catch(e){}
+    },800);
+  })();
+  var SCRIPT_RULES=[
+    "A primeira palavra falada é a mais interessante. Nunca começar com 'oi gente', apresentação ou 'nesse vídeo'.",
+    "Texto na tela (capa) com 3 a 6 palavras, no estilo das capas campeãs: frase de curiosidade, choque ou fala entre aspas, com 1 ou 2 palavras-chave em MAIÚSCULA.",
+    "O gancho é uma promessa: entregar o resultado antes do segundo 10.",
+    "Um ponto por vez, frases curtas, que dê para falar numa tomada só, sem palavras rebuscadas.",
+    "Fechar pedindo para mandar para alguém específico (ex.: 'manda pra amiga que...'), em vez de 'curta e siga'.",
+    "Legenda: primeira linha com a palavra-chave do assunto, 150 a 300 caracteres, 3 a 5 hashtags no fim.",
+    "Ela é estudante de medicina, não médica: sem diagnóstico, dose ou promessa de resultado; quando for o caso, fechar com 'converse com seu médico'.",
+    "Só Reels (dinâmico ou estático)."
+  ];
+  function voiceCtx(){
+    var L=[], p=profile||{};
+    if(voiceCovers&&voiceCovers.patterns.length) L.push("PADRÕES DAS CAPAS DELA (lidos das capas reais):\n- "+voiceCovers.patterns.join("\n- "));
+    if(voiceCovers&&voiceCovers.items.length){
+      var tp=voiceCovers.items.filter(function(x){return x.kind==="top";}), bt=voiceCovers.items.filter(function(x){return x.kind!=="top";});
+      if(tp.length) L.push("TEXTO NA CAPA DOS CAMPEÕES:\n"+tp.map(function(x){return "- "+x.text+" ("+fmtNum.format(num(x.views))+" views)";}).join("\n"));
+      if(bt.length) L.push("TEXTO NA CAPA DOS MAIS FRACOS (evite este estilo):\n"+bt.map(function(x){return "- "+x.text+" ("+fmtNum.format(num(x.views))+" views)";}).join("\n"));
+    }
+    var ig=igPosts().filter(function(x){return views(x)>0;}).sort(function(a,b){return views(b)-views(a);});
+    if(ig.length){
+      L.push("LEGENDAS DOS POSTS QUE MAIS RENDERAM:\n"+ig.slice(0,6).map(function(x){return "- "+String(x.title).slice(0,240)+" ("+fmtNum.format(views(x))+" views, "+fmtNum.format(num((x.metrics||{}).shares))+" envios)";}).join("\n"));
+      var old=toInput(new Date(Date.now()-7*DAY)), low=ig.filter(function(x){return x.publishAt<old;}).slice(-4);
+      if(low.length) L.push("LEGENDAS DOS QUE MENOS RENDERAM:\n"+low.map(function(x){return "- "+String(x.title).slice(0,200)+" ("+fmtNum.format(views(x))+" views)";}).join("\n"));
+    }
+    var scr=all().filter(function(x){return x.script&&x.script.length>80;}).sort(function(a,b){return views(b)-views(a)||(b.updatedAt||0)-(a.updatedAt||0);}).slice(0,3);
+    if(scr.length) L.push("ROTEIROS ESCRITOS POR ELA (imite o jeito de falar):\n"+scr.map(function(x){return "### "+x.title+(views(x)?" ("+fmtNum.format(views(x))+" views)":"")+"\n"+String(x.script).slice(0,700);}).join("\n"));
+    if(p.voiceRules) L.push("REGRAS DELA:\n"+String(p.voiceRules).slice(0,1200));
+    var fb=(p.scriptFeedback||[]).slice(0,15);
+    if(fb.length) L.push("ROTEIROS QUE ELA REPROVOU E O MOTIVO (não repita):\n"+fb.map(function(f){return "- "+f.reason+": "+f.title;}).join("\n"));
+    L.push("REGRAS DE ROTEIRO:\n- "+SCRIPT_RULES.join("\n- "));
+    return L.join("\n\n");
+  }
+
+  /* ---------- Minha voz ---------- */
+  function renderVoz(){
+    var ae=document.activeElement; if(ae&&$("#view").contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)&&$("#view").dataset.sec===sec) return; $("#view").dataset.sec=sec;
+    var p=profile||{}, h='<section class="panel"><h3>O que o app sabe sobre você</h3><p class="lead">É isso que a IA lê antes de escrever qualquer roteiro, legenda ou ideia.</p></section>';
+    h+='<div class="chartbox"><h3>Padrões das suas capas</h3>';
+    if(voiceCovers&&voiceCovers.patterns.length){
+      h+='<p class="cs">Lidos das capas reais dos seus Reels · atualizado '+esc(relTime(voiceCovers.at))+'</p><ul class="vz-ul">'+voiceCovers.patterns.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>';
+      var tp=voiceCovers.items.filter(function(x){return x.kind==="top";}).slice(0,8), bt=voiceCovers.items.filter(function(x){return x.kind!=="top";}).slice(0,6);
+      h+='<div class="vz-cols"><div><b class="vz-t">Capas campeãs</b>'+tp.map(function(x){return '<div class="vz-cap top">'+esc(x.text)+'<span>'+fmtNum.format(num(x.views))+' views</span></div>';}).join("")+'</div><div><b class="vz-t">Capas mais fracas</b>'+bt.map(function(x){return '<div class="vz-cap">'+esc(x.text)+'<span>'+fmtNum.format(num(x.views))+' views</span></div>';}).join("")+'</div></div>';
+      h+='<p class="hint" style="margin-top:10px">Para reler as capas com posts novos, peça no chat: "Claude, relê as capas do Meu Estúdio".</p>';
+    } else h+='<p class="cs">Ainda não carregou. Abra o app pelo claude.ai para ver.</p>';
+    h+='</div>';
+    h+='<div class="chartbox"><h3>Suas regras</h3><p class="cs">O que você sempre faz e nunca faz. A IA segue isso em todo roteiro.</p><textarea id="vz_rules" rows="5" placeholder="Ex.: nunca começo com &quot;oi gente&quot;; falo rápido; uso exemplo do hospital; termino pedindo para mandar para alguém">'+esc(p.voiceRules||"")+'</textarea><div class="row" style="margin-top:10px"><button class="btn primary small" type="button" data-vzsave="1">Salvar regras</button></div></div>';
+    var fb=p.scriptFeedback||[];
+    if(fb.length){
+      var cnt={}; fb.forEach(function(f){cnt[f.reason]=(cnt[f.reason]||0)+1;});
+      h+='<div class="chartbox"><h3>O que você reprovou</h3><p class="cs">'+Object.keys(cnt).map(function(k){return esc(k)+": "+cnt[k];}).join(" · ")+'</p><ul class="vz-ul">'+fb.slice(0,10).map(function(f){return '<li><b>'+esc(f.reason)+'</b> · '+esc(f.title)+'</li>';}).join("")+'</ul><button class="btn small" type="button" data-vzclear="1">Limpar histórico de reprovações</button></div>';
+    }
+    h+='<div class="chartbox"><h3>Regras de roteiro que a IA sempre segue</h3><ul class="vz-ul">'+SCRIPT_RULES.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul></div>';
+    $("#view").innerHTML=h;
+  }
+
+  /* ---------- Banco de roteiros ---------- */
+  var bankBusy=false, bankSwap=-1, bankRej=-1;
+  var REJ=["Não é meu tema","Não soa como eu","Difícil de gravar","Já fiz parecido"];
+  function bankList(){ return Array.isArray(profile.bank)?profile.bank:[]; }
+  function scriptPrompt(n,extra){
+    var existing=active().map(function(x){return x.title;}).concat(bankList().map(function(b){return b.title;})).slice(0,80).join("; ");
+    return "Você escreve roteiros de Reels para esta criadora, em português do Brasil, no jeito falado dela.\n\nSOBRE A CRIADORA:\n"+contextText().slice(0,3500)+"\n\n"+voiceCtx()+
+      "\n\nJÁ EXISTEM (não repita nem faça parecido): "+(existing||"(nada)")+
+      (extra?"\n\nPEDIDO: "+extra:"")+
+      "\n\nTAREFA: escreva "+n+" roteiro(s) de Reels diferentes entre si, misturando os pilares (saúde educativa, faculdade e humor, treino e motivação, pessoal), com mais peso no que deu certo para ela. Cada roteiro: gancho falado (até 15 palavras), texto da capa (3 a 6 palavras, estilo das capas campeãs), roteiro completo com marcação de tempo ('[0-3s] ...'), indicações do que aparece na tela entre colchetes, fechamento pedindo envio, legenda e 3 a 5 hashtags. Responda só com um objeto JSON {\"items\": [{\"title\": string curto, \"hook\": string, \"onscreen\": string, \"script\": string, \"caption\": string, \"hashtags\": string, \"pillar\": \"saude\"|\"faculdade\"|\"treino\"|\"pessoal\", \"why\": string (uma frase ligando ao que deu certo no perfil dela)}]}.";
+  }
+  function cleanScript(o){ return {id:uid("b"),title:String(o.title||"Roteiro").slice(0,140),hook:String(o.hook||""),onscreen:String(o.onscreen||"").slice(0,80),script:String(o.script||""),caption:String(o.caption||""),hashtags:String(o.hashtags||""),pillar:PNAME[o.pillar]?o.pillar:"",why:String(o.why||"").slice(0,220),at:Date.now()}; }
+  async function genBank(){
+    if(!sampleFn||bankBusy) return;
+    bankBusy=true; render();
+    var got=[];
+    for(var r=0;r<2;r++){
+      try{
+        var out=await sampleFn.json(scriptPrompt(5,r?"Estes já foram feitos agora, faça outros diferentes: "+got.map(function(g){return g.title;}).join("; "):""),{cache:false});
+        (out&&Array.isArray(out.items)?out.items:[]).filter(function(o){return o&&o.script;}).slice(0,5).forEach(function(o){ got.push(cleanScript(o)); });
+        profile.bank=got.concat(bankList().filter(function(b){return !got.some(function(g){return g.id===b.id;});})).slice(0,20); saveProfile(); if(sec==="banco") render();
+      }catch(e){ var m=sampleErr(e); if(m) toast(m); break; }
+    }
+    bankBusy=false; if(sec==="banco") render();
+  }
+  async function swapBank(i){
+    if(!sampleFn||bankSwap>=0) return; var old=bankList()[i]; if(!old) return;
+    bankSwap=i; render();
+    try{ var out=await sampleFn.json(scriptPrompt(1,"Substitua este roteiro por outro bem diferente: "+old.title),{cache:false}); var o=out&&Array.isArray(out.items)?out.items[0]:null; if(!o||!o.script) throw {code:"invalid_json"}; var L=bankList().slice(); L[i]=cleanScript(o); profile.bank=L; saveProfile(); }
+    catch(e){ var m=sampleErr(e); if(m) toast(m); }
+    bankSwap=-1; if(sec==="banco") render();
+  }
+  function renderBanco(){
+    var L=bankList(), h='<section class="panel"><h3>Banco de roteiros</h3><p class="lead">Roteiros escritos com base no que deu certo no seu perfil, nas suas capas e no seu jeito de falar. Aprove os que gostar: eles viram vídeo pronto para gravar.</p>'+(sampleFn?'':'<div class="notice">Gerar roteiros funciona quando o app é aberto pelo claude.ai.</div>')+
+      '<div class="row"><button class="btn primary" type="button" data-bkgen="1"'+(bankBusy||!sampleFn?" disabled":"")+'>'+(bankBusy?'<span class="spin"></span>Escrevendo roteiros…':(L.length?"Gerar mais 10":"Gerar 10 roteiros"))+'</button>'+(L.length?'<span class="hint">'+L.length+(L.length===1?" roteiro esperando":" roteiros esperando")+'</span>':'')+'</div></section>';
+    if(!L.length&&!bankBusy) h+='<div class="empty">Nenhum roteiro no banco. Toque em Gerar 10 roteiros.</div>';
+    h+='<div class="list">'+L.map(function(b,i){
+      var rej=bankRej===i;
+      return '<article class="bk"><div class="bk-cap" aria-label="Texto da capa"><span>'+esc(b.onscreen||b.title)+'</span></div><div class="bk-b"><div class="row">'+(b.pillar?'<span class="pill accent">'+esc(PNAME[b.pillar])+'</span>':'')+'</div><h3>'+esc(b.title)+'</h3><p class="bk-hook">“'+esc(b.hook)+'”</p>'+(b.why?'<p class="hint" style="margin:0 0 6px">'+esc(b.why)+'</p>':'')+
+        '<details><summary>Ver roteiro completo</summary><div class="inner"><div class="bk-scr">'+esc(b.script)+'</div>'+(b.caption?'<p class="hint" style="margin-top:10px"><b>Legenda:</b> '+esc(b.caption)+(b.hashtags?' '+esc(b.hashtags):'')+'</p>':'')+'</div></details>'+
+        (rej?'<div class="bk-rej"><span>Por que não?</span>'+REJ.map(function(r){return '<button type="button" class="chip pick" data-bkrejwhy="'+i+'" data-why="'+esc(r)+'">'+esc(r)+'</button>';}).join("")+'<button type="button" class="link" data-bkrejcancel="1">Cancelar</button></div>':
+        '<div class="row"><button class="btn primary small" type="button" data-bkok="'+i+'">Aprovar</button><button class="btn small" type="button" data-bkswap="'+i+'"'+(bankSwap>=0||!sampleFn?" disabled":"")+'>'+(bankSwap===i?'<span class="spin"></span>Trocando…':'Trocar')+'</button><button class="btn small" type="button" data-bkrej="'+i+'">Reprovar</button></div>')+
+        '</div></article>';
+    }).join("")+'</div>';
+    $("#view").innerHTML=h;
+  }
+
+  /* ---------- roteiro automático para ideias novas ---------- */
+  var draftQ=[], draftBusy=false, draftDone={}, draftCount=0;
+  function scanDrafts(){
+    if(!sampleFn||!loaded) return;
+    var lim=Date.now()-3*DAY;
+    active().forEach(function(x){ if(x.status==="ideia"&&!(x.script||"").trim()&&!x.aiDraft&&!x.aiTried&&(x.createdAt||0)>lim&&!draftDone[x.id]&&draftQ.indexOf(x.id)<0) draftQ.push(x.id); });
+    runDrafts();
+  }
+  async function runDrafts(){
+    if(draftBusy||!draftQ.length||draftCount>=6) return;
+    draftBusy=true; var id=draftQ.shift(); draftDone[id]=1; draftCount++;
+    var it=items[id];
+    if(it){
+      try{
+        var out=await sampleFn.json(scriptPrompt(1,"Escreva o roteiro desta ideia que ela anotou: \""+it.title+"\""+(it.theme?" (tema: "+it.theme+")":"")+". Mantenha a ideia dela, não troque o assunto."),{cache:false});
+        var o=out&&Array.isArray(out.items)?out.items[0]:null;
+        var cur=items[id]; if(cur&&o&&o.script){ var n=normalize(cur); n.aiDraft={hook:String(o.hook||""),onscreen:String(o.onscreen||""),script:String(o.script),caption:String(o.caption||""),hashtags:String(o.hashtags||""),at:Date.now()}; n.aiTried=Date.now(); await put(n); toast("Roteiro sugerido para “"+String(cur.title).slice(0,40)+"”. Abra a ideia para ver."); }
+        else if(cur){ var n2=normalize(cur); n2.aiTried=Date.now(); await put(n2); }
+      }catch(e){ if(e&&e.code==="rate_limited"){ draftQ.unshift(id); delete draftDone[id]; draftBusy=false; setTimeout(runDrafts,60000); return; } }
+    }
+    draftBusy=false; setTimeout(runDrafts,1500);
+  }
+  setInterval(scanDrafts,5000);
+  function renderAiDraft(it){
+    var box=$("#aiDraftBox"); if(!box) return;
+    var d=it&&it.aiDraft;
+    if(!d||!d.script||(it.script||"").trim()===d.script.trim()){ box.innerHTML=""; return; }
+    box.innerHTML='<div class="aid"><div class="aid-h"><b>Roteiro sugerido pela IA</b><span class="hint">com base na sua voz e no que deu certo</span></div>'+(d.onscreen?'<div class="bk-cap sm">'+esc(d.onscreen)+'</div>':'')+(d.hook?'<p class="bk-hook">“'+esc(d.hook)+'”</p>':'')+'<details><summary>Ver roteiro</summary><div class="inner"><div class="bk-scr">'+esc(d.script)+'</div></div></details><div class="row"><button class="btn small primary" type="button" data-aiuse="1">Usar este roteiro</button><button class="btn small" type="button" data-aihide="1">Dispensar</button></div></div>';
+  }
+
+  /* ---------- meta de 5 por semana ---------- */
+  var META=5;
+  function metaHtml(){
+    var a=mondayOf(new Date()), from=toInput(a), to=toInput(new Date(a.getTime()+7*DAY)), nowS=toInput(new Date());
+    var seen={}, posted=0;
+    rowsFor("all").forEach(function(x){ if(x.publishAt&&x.publishAt>=from&&x.publishAt<to&&x.publishAt<=nowS){ var k=(x.igUrl||x.id); if(!seen[k]){ seen[k]=1; posted++; } } });
+    var sched=active().filter(function(x){return x.status!=="publicado"&&x.publishAt&&x.publishAt>nowS&&x.publishAt<to;}).length;
+    var falta=Math.max(0,META-posted), pc=Math.min(100,Math.round(posted/META*100)), pc2=Math.min(100-pc,Math.round(sched/META*100));
+    var msg=posted>=META?"Meta da semana batida!":falta<=sched?"Os "+falta+" que faltam já estão agendados.":"Faltam "+falta+(sched?", "+sched+" já agendado"+(sched>1?"s":""):"")+".";
+    return '<div class="meta"><div class="meta-h"><b>'+posted+' de '+META+'</b><span>Reels postados nesta semana</span></div><div class="meta-bar" role="img" aria-label="'+posted+' de '+META+' postados, '+sched+' agendados"><i style="width:'+pc+'%"></i><i class="s" style="width:'+pc2+'%"></i></div><p>'+esc(msg)+'</p></div>';
+  }
+
+  /* ---------- respostas prontas ---------- */
+  var QR_DEF=[
+    {type:"Apoio",text:"Aaah, obrigada! 🥹 Fico muito feliz que gostou"},
+    {type:"Apoio",text:"Você é demais! Obrigada pelo carinho 💛"},
+    {type:"Dúvida",text:"Ótima pergunta! Vou fazer um vídeo explicando isso com calma, fica de olho 👀"},
+    {type:"Dúvida",text:"Isso varia de pessoa pra pessoa, por isso o ideal é conversar com seu médico, tá? Ele vai conseguir te orientar direitinho"},
+    {type:"Pergunta pessoal de saúde",text:"Sinto muito que você esteja passando por isso 💛 Como sou estudante, não consigo te orientar sobre o seu caso, mas procure um médico para avaliar com cuidado, tá?"},
+    {type:"Parceria",text:"Oi! Obrigada pelo contato 😊 Pode me mandar mais detalhes da proposta (o que seria, prazo e valores)?"},
+    {type:"Ruído",text:"Respeito sua opinião! Aqui a gente fala com base em estudo, e tá tudo bem discordar 🙂"}
+  ];
+  var QR_TYPES=["Apoio","Dúvida","Pergunta pessoal de saúde","Parceria","Ruído"];
+  function qrList(){ return Array.isArray(profile.quickReplies)?profile.quickReplies:QR_DEF.slice(); }
+  function renderRespostas(){
+    var ae=document.activeElement; if(ae&&$("#view").contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)&&$("#view").dataset.sec===sec) return; $("#view").dataset.sec=sec;
+    var L=qrList(), h='<section class="panel"><h3>Respostas prontas</h3><p class="lead">Para comentários e DMs. Toque em Copiar e cole no Instagram. Você pode editar qualquer uma.</p></section>';
+    QR_TYPES.forEach(function(t){
+      var its=L.map(function(q,i){return {q:q,i:i};}).filter(function(o){return o.q.type===t;});
+      h+='<div class="chartbox"><h3>'+esc(t)+'</h3><div class="list">'+its.map(function(o){return '<div class="qr"><textarea rows="2" data-qrtext="'+o.i+'">'+esc(o.q.text)+'</textarea><div class="row"><button class="btn small primary" type="button" data-qrcopy="'+o.i+'">Copiar</button><button class="btn small" type="button" data-qrdel="'+o.i+'">Apagar</button></div></div>';}).join("")+'</div><button class="link" type="button" data-qradd="'+esc(t)+'">+ Nova resposta</button></div>';
+    });
+    $("#view").innerHTML=h;
+  }
+  var qrSaveT=null;
+  function qrSave(L){ profile.quickReplies=L; clearTimeout(qrSaveT); qrSaveT=setTimeout(saveProfile,800); }
+
+  /* ---------- Perfil do Instagram: seguidores e destaques ---------- */
+  function renderPerfilIg(){
+    var ae=document.activeElement; if(ae&&$("#view").contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)&&$("#view").dataset.sec===sec) return; $("#view").dataset.sec=sec;
+    var h=igSyncHtml(), nf=(igLive&&igLive.newF)||[], fl=(igLive&&igLive.flog)||{};
+    var tot=nf.reduce(function(s,r){return s+num(r[1]);},0);
+    h+='<div class="mdash"><div class="mk lead"><span>Seguidores</span><b>'+(igLive&&igLive.followers?fmtNum.format(igLive.followers):"—")+'</b></div><div class="mk"><span>Novos (últimos 30 dias)</span><b>'+fmtNum.format(tot)+'</b></div><div class="mk"><span>Média por dia</span><b>'+(nf.length?fmtNum.format(Math.round(tot/nf.length)):"—")+'</b></div><div class="mk"><span>Melhor dia</span><b>'+(nf.length?fmtNum.format(Math.max.apply(null,nf.map(function(r){return num(r[1]);}))):"—")+'</b></div></div>';
+    h+='<div class="chartbox"><h3>Seguidores novos por dia</h3><p class="cs">Últimos 30 dias (é o que o Instagram libera). Passe o dedo nas barras para ver o dia.</p>'+(nf.length?followersSvg(nf):'<div class="empty">Toque em Atualizar agora para buscar.</div>')+'</div>';
+    var days=Object.keys(fl).sort(); if(days.length>1) h+='<p class="hint">Total de seguidores guardado em '+days.length+' dias desde '+esc(dateY(days[0]+"T00:00"))+'.</p>';
+    var HL=Array.isArray(profile.highlights)?profile.highlights:[];
+    h+='<div class="chartbox"><h3>Destaques do perfil</h3><p class="cs">Planeje o que vai em cada destaque e acompanhe quando atualizou.</p><div class="list">'+HL.map(function(d,i){var age=d.updatedAt?Math.round((Date.now()-d.updatedAt)/DAY):null; return '<div class="hl"><div class="hl-h"><input data-hlname="'+i+'" value="'+esc(d.name||"")+'" placeholder="Nome do destaque" maxlength="15"><span class="'+(age===null||age>60?"late":"")+'">'+(age===null?"nunca atualizado":age===0?"atualizado hoje":"atualizado há "+age+" dias")+'</span></div><textarea rows="2" data-hlcontent="'+i+'" placeholder="O que vai dentro (ex.: rotina de plantão, dicas de estudo, perguntas frequentes)">'+esc(d.content||"")+'</textarea><div class="row"><button class="btn small primary" type="button" data-hlupd="'+i+'">Atualizei hoje</button><button class="btn small" type="button" data-hldel="'+i+'">Remover</button></div></div>';}).join("")+'</div><button class="btn small" type="button" data-hladd="1" style="margin-top:10px">+ Novo destaque</button></div>';
+    $("#view").innerHTML=h;
+  }
+  var fChart=null;
+  function followersSvg(nf){
+    var W=640,H=200,L=40,R=8,T=10,B=26,iw=W-L-R,ih=H-T-B, mx=niceMax(Math.max.apply(null,nf.map(function(r){return num(r[1]);}))), step=iw/nf.length, bw=Math.max(3,step*.66);
+    fChart=nf;
+    var g='<g class="grid">',ax='<g class="ax">';
+    for(var i=0;i<=4;i++){ var y=T+ih-ih*i/4; g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/>'; ax+='<text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+esc(fmtC.format(mx*i/4))+'</text>'; }
+    var bars='<g class="bars">',hits='';
+    nf.forEach(function(r,i){ var v=num(r[1]), x=L+step*i+(step-bw)/2, hh=v>0?Math.max(2,ih*v/mx):0, y=T+ih-hh, rr=Math.min(3,hh/2,bw/2);
+      if(hh>0) bars+='<path fill="var(--accent)" d="M'+x+','+(T+ih)+'V'+(y+rr)+'Q'+x+','+y+' '+(x+rr)+','+y+'H'+(x+bw-rr)+'Q'+(x+bw)+','+y+' '+(x+bw)+','+(y+rr)+'V'+(T+ih)+'Z"/>';
+      if(i%5===0) ax+='<text x="'+(L+step*i+step/2)+'" y="'+(H-8)+'" text-anchor="middle">'+esc(r[0].slice(8,10)+"/"+r[0].slice(5,7))+'</text>';
+      hits+='<rect class="hit" data-fci="'+i+'" x="'+(L+step*i)+'" y="'+T+'" width="'+step+'" height="'+ih+'"/>'; });
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Seguidores novos por dia">'+g+'</g>'+ax+'</g>'+bars+'</g>'+hits+'</svg>';
+  }
+  document.addEventListener("pointermove",function(e){ var r=e.target.closest&&e.target.closest("[data-fci]"); if(!r||!fChart) return; var d=fChart[Number(r.dataset.fci)]; if(!d) return; var tip=$("#ctip"); tip.innerHTML=esc(d[0].split("-").reverse().join("/"))+'<br><b>'+esc(fmtNum.format(num(d[1])))+'</b> seguidores novos'; tip.style.display="block"; tip.style.left=Math.min(window.innerWidth-tip.offsetWidth-8,e.clientX+12)+"px"; tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+"px"; });
+
+  /* ---------- eventos v6 ---------- */
+  document.addEventListener("click",async function(e){
+    var T=e.target, b;
+    if(T.closest("[data-bkgen]")){ genBank(); return; }
+    if((b=T.closest("[data-bkswap]"))){ swapBank(Number(b.dataset.bkswap)); return; }
+    if((b=T.closest("[data-bkrej]"))){ bankRej=Number(b.dataset.bkrej); render(); return; }
+    if(T.closest("[data-bkrejcancel]")){ bankRej=-1; render(); return; }
+    if((b=T.closest("[data-bkrejwhy]"))){ var i=Number(b.dataset.bkrejwhy), L=bankList().slice(), x=L[i]; if(x){ profile.scriptFeedback=[{reason:b.dataset.why,title:x.title,hook:x.hook,at:Date.now()}].concat(profile.scriptFeedback||[]).slice(0,40); L.splice(i,1); profile.bank=L; saveProfile(); toast("Reprovado. A IA vai levar isso em conta."); } bankRej=-1; render(); return; }
+    if((b=T.closest("[data-bkok]"))){ var j=Number(b.dataset.bkok), L2=bankList().slice(), y=L2[j]; if(!y) return;
+      var ni=newItem(y.title); ni.status="pronto"; ni.format="Reels dinâmico"; ni.hook=y.hook; ni.script=y.script+(y.onscreen?"\n\nTEXTO NA CAPA: "+y.onscreen:""); ni.caption=y.caption; ni.hashtags=y.hashtags; ni.pillar=y.pillar; ni.theme=(PNAME[y.pillar]||"").slice(0,60);
+      await put(ni); L2.splice(j,1); profile.bank=L2; saveProfile(); toast("Aprovado! Está em Vídeos → Prontos para gravar.",undoCreated([ni.id])); render(); return; }
+    if(T.closest("[data-vzsave]")){ profile.voiceRules=$("#vz_rules").value.trim(); saveProfile(); toast("Regras salvas."); return; }
+    if(T.closest("[data-vzclear]")){ profile.scriptFeedback=[]; saveProfile(); render(); return; }
+    if(T.closest("[data-aiuse]")){ var it=items[editingId]||(draftItem&&draftItem.id===editingId?draftItem:null); if(it&&it.aiDraft){ var d=it.aiDraft; if(d.hook) $("#f_hook").value=d.hook; $("#f_script").value=d.script+(d.onscreen?"\n\nTEXTO NA CAPA: "+d.onscreen:""); if(d.caption&&!$("#f_caption").value.trim()) $("#f_caption").value=d.caption; if(d.hashtags&&!$("#f_tags").value.trim()) $("#f_tags").value=d.hashtags; $("#f_hook").dispatchEvent(new Event("input",{bubbles:true})); $("#f_script").dispatchEvent(new Event("input",{bubbles:true})); $("#aiDraftBox").innerHTML=""; toast("Roteiro colocado. Salve o vídeo para guardar."); } return; }
+    if(T.closest("[data-aihide]")){ $("#aiDraftBox").innerHTML=""; return; }
+    if((b=T.closest("[data-qrcopy]"))){ var q=qrList()[Number(b.dataset.qrcopy)]; if(q) copyText(q.text,"Resposta copiada."); return; }
+    if((b=T.closest("[data-qrdel]"))){ var Lq=qrList().slice(); Lq.splice(Number(b.dataset.qrdel),1); qrSave(Lq); render(); return; }
+    if((b=T.closest("[data-qradd]"))){ var Lq2=qrList().slice(); Lq2.push({type:b.dataset.qradd,text:""}); qrSave(Lq2); render(); var ta=document.querySelectorAll('[data-qrtext]'); var last=document.querySelector('[data-qrtext="'+(Lq2.length-1)+'"]'); if(last) last.focus(); return; }
+    if(T.closest("[data-hladd]")){ profile.highlights=(Array.isArray(profile.highlights)?profile.highlights:[]).concat([{name:"",content:"",updatedAt:0}]); saveProfile(); render(); return; }
+    if((b=T.closest("[data-hldel]"))){ var H2=profile.highlights.slice(); H2.splice(Number(b.dataset.hldel),1); profile.highlights=H2; saveProfile(); render(); return; }
+    if((b=T.closest("[data-hlupd]"))){ var H3=profile.highlights.slice(), k=Number(b.dataset.hlupd); H3[k]=Object.assign({},H3[k],{updatedAt:Date.now()}); profile.highlights=H3; saveProfile(); render(); return; }
+  });
+  var hlT=null;
+  document.addEventListener("input",function(e){
+    var T=e.target, d=T.dataset||{};
+    if(d.qrtext!==undefined){ var L=qrList().slice(), i=Number(d.qrtext); if(L[i]){ L[i]=Object.assign({},L[i],{text:T.value}); qrSave(L); } return; }
+    if(d.hlname!==undefined||d.hlcontent!==undefined){ var H=(profile.highlights||[]).slice(), k=Number(d.hlname!==undefined?d.hlname:d.hlcontent); if(H[k]){ H[k]=Object.assign({},H[k],d.hlname!==undefined?{name:T.value}:{content:T.value}); profile.highlights=H; clearTimeout(hlT); hlT=setTimeout(saveProfile,800); } }
   });
 
   initStore();
