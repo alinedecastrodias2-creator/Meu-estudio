@@ -6,7 +6,7 @@
 <title>Meu Estúdio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout: uma coluna de leitura; seções no topo; cartões compactos; folhas deslizantes para editar. */
 :root{
@@ -657,6 +657,38 @@ table.pl td{text-align:center;padding:0}
 .hl-h input{flex:1;font-weight:700}
 .hl-h span{font-size:.78rem;color:var(--ink-soft);white-space:nowrap}
 .hl-h span.late{color:var(--bad);font-weight:700}
+/* ===== v7: identidade das capas, Hoje enxuto, roteiro ===== */
+:root{--cap-red:#c8102e;--font-cap:"Montserrat","DM Sans",system-ui,sans-serif}
+.brand-h1 span:last-child{background:var(--cap-red);color:#fff;font-family:var(--font-cap);font-weight:800;font-size:1.55rem;letter-spacing:-.01em;padding:4px 12px 5px;border-radius:8px;line-height:1.15}
+.side .sbrand{font-family:var(--font-cap);font-weight:800}
+h2.capt{display:inline-block;background:var(--cap-red);color:#fff;font-family:var(--font-cap);font-weight:800;font-size:1.05rem;line-height:1.2;padding:6px 12px;border-radius:7px;margin:22px 0 12px}
+h2.capt.soft{background:var(--ink);}
+.gh h2.capt{margin:0}
+.idea-in{display:flex;gap:8px;margin:14px 0 4px;padding:6px;border-radius:18px;border:2px solid var(--cap-red);background:var(--card)}
+.idea-in input{flex:1;min-width:0;border:0;background:transparent;padding:10px 10px;font-size:1.02rem;outline:none}
+.btn-red{border:0;border-radius:12px;background:var(--cap-red);color:#fff;font-weight:700;padding:10px 16px;font-size:.95rem}
+.btn-red:active{transform:scale(.98)}
+.btn-red.big{display:block;width:100%;padding:14px;font-size:1.02rem;margin-top:16px;border-radius:14px}
+.ic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ic{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border-radius:18px;padding:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow,none)}
+.ic.ready{border-color:#f3b6c2}
+.ic h3{font-family:var(--font-display);font-size:1.05rem;line-height:1.25;margin:2px 0 0;overflow-wrap:anywhere}
+.ic-s{margin:0;font-size:.82rem;color:var(--ink-soft)}
+.ic .btn-red{margin-top:6px;width:100%}
+.rt{display:grid;grid-template-columns:240px 1fr;gap:22px;margin-top:10px;align-items:start}
+@media(max-width:700px){.rt{grid-template-columns:1fr}}
+.rt-prev{position:sticky;top:70px}
+@media(max-width:700px){.rt-prev{position:static;max-width:150px;margin:0 auto}.rt-phone span{font-size:.82rem}}
+.gh{border-color:var(--cap-red)}.gh-ok{background:var(--cap-red)}
+.rt-phone{aspect-ratio:9/16;border-radius:22px;background:#2b2326;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+.rt-phone span{background:var(--cap-red);color:#fff;font-family:var(--font-cap);font-weight:800;font-size:1.05rem;line-height:1.35;padding:5px 9px;border-radius:7px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rt-prev .hint{text-align:center;margin:6px 0 0}
+.rt-t{font-family:var(--font-display);font-size:1.4rem;margin:6px 0 4px;overflow-wrap:anywhere}
+.rt-l{display:block;font-size:.8rem;font-weight:700;color:var(--ink-soft);margin:14px 0 6px}
+.rt-body input,.rt-body textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:.98rem;line-height:1.5}
+.rt-body details{margin-top:12px;box-shadow:none}
+.rt-ask{display:flex;gap:8px;margin-top:10px}
+.rt-ask input{flex:1}
 </style>
 </head>
 <body>
@@ -665,8 +697,8 @@ table.pl td{text-align:center;padding:0}
   <button type="button" data-grp="hoje" data-sec="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoje</button>
   <button type="button" data-grp="videos" data-sec="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2v8l-4-2"/></svg>Vídeos</button>
   <button type="button" data-grp="criar" data-sec="banco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Criar</button>
-  <button type="button" data-grp="instagram" data-sec="metricas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram<span class="sbadge" id="cmBadge" hidden></span></button>
-  <button type="button" data-grp="biblioteca" data-sec="ideias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h4v16H5a1 1 0 0 1-1-1zM9 4h4v16H9zM14.5 5.2l3.8-1 3 14.6-3.8 1z"/></svg>Biblioteca</button>
+  <button type="button" data-grp="instagram" data-sec="metricas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram</button>
+  <button type="button" data-grp="biblioteca" data-sec="materiais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h4v16H5a1 1 0 0 1-1-1zM9 4h4v16H9zM14.5 5.2l3.8-1 3 14.6-3.8 1z"/></svg>Biblioteca</button>
   <div class="sgrp">Conta</div>
   <button type="button" data-sec="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Perfil</button>
   <button type="button" data-sec="lixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Lixo</button>
@@ -1556,7 +1588,7 @@ table.pl td{text-align:center;padding:0}
     var extra=["ideias","materiais","dificuldade","ganchos","inspiracao","perfil","lixo"];
     document.querySelectorAll("#bnav [data-sec], #side [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#menuBtn").setAttribute("aria-selected",String(extra.indexOf(sec)>=0));
-    var NAMES={hoje:"Hoje",criar:"Criar",comentarios:"Comentários",pilares:"Pilares",banco:"Banco de roteiros",voz:"Minha voz",perfilig:"Perfil do Instagram",respostas:"Respostas prontas",videos:"Vídeos",ideias:"Ideias",agenda:"Agenda",metricas:"Métricas",dificuldade:"Por dificuldade",ganchos:"Ganchos e Temas",inspiracao:"Datas especiais",materiais:"Materiais de apoio",perfil:"Meu perfil",lixo:"Lixo"};
+    var NAMES={roteiro:"Roteiro",hoje:"Hoje",criar:"Criar",comentarios:"Comentários",pilares:"Pilares",banco:"Banco de roteiros",voz:"Minha voz",perfilig:"Perfil do Instagram",respostas:"Respostas prontas",videos:"Vídeos",ideias:"Ideias",agenda:"Agenda",metricas:"Métricas",dificuldade:"Por dificuldade",ganchos:"Ganchos e Temas",inspiracao:"Datas especiais",materiais:"Materiais de apoio",perfil:"Meu perfil",lixo:"Lixo"};
     $("#topTitle").textContent=NAMES[sec]||"";
     document.querySelectorAll("#moreList [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#addArea").style.display = sec==="videos"?"block":"none";
@@ -2378,8 +2410,10 @@ table.pl td{text-align:center;padding:0}
     if(!syncedOnce){ syncedOnce=true; setTimeout(function(){ runSync(false); },1500); }
     if(sec!=="videos"&&selMode){ selMode=false; delSel={}; }
     renderNav(); renderSummary(); renderFilter();
+    if(sec==="comentarios"||sec==="ideias") sec="hoje";
     if(sec==="videos"){ renderTabs(); renderVideos(); }
-    else if(sec==="hoje") renderHoje();
+    else if(sec==="hoje") renderHoje2();
+    else if(sec==="roteiro") renderRoteiro();
     else if(sec==="criar") renderCriar();
     else if(sec==="comentarios") renderComentarios();
     else if(sec==="pilares") renderPilares();
@@ -3734,7 +3768,7 @@ table.pl td{text-align:center;padding:0}
     }catch(e){ var c=e&&e.code; toast((c==="not_granted"||c==="denied")?"Você não liberou o envio de respostas. Tente de novo e aceite o pedido.":"Não consegui publicar a resposta. Use Copiar e responda pelo Instagram."); }
     delete cmSending[id]; if(sec==="comentarios") render();
   }
-  (function autoCm(){ var t=0, iv=setInterval(function(){ t++; if(loaded&&mcp&&!nativeMode){ clearInterval(iv); setTimeout(function(){ cmLoad(true); },4000); } else if(t>20) clearInterval(iv); },1500); })();
+  (function autoCm(){ return; var t=0, iv=setInterval(function(){ t++; if(loaded&&mcp&&!nativeMode){ clearInterval(iv); setTimeout(function(){ cmLoad(true); },4000); } else if(t>20) clearInterval(iv); },1500); })();
 
   /* ---------- eventos v4 ---------- */
   document.addEventListener("click",async function(e){
@@ -3791,8 +3825,8 @@ table.pl td{text-align:center;padding:0}
     ["hoje",[["hoje","Hoje"]]],
     ["videos",[["videos","Lista"],["agenda","Agenda"],["dificuldade","Por dificuldade"]]],
     ["criar",[["banco","Banco de roteiros"],["criar","Roteiro e legenda"],["ganchos","Ganchos e temas"],["voz","Minha voz"]]],
-    ["instagram",[["metricas","Métricas"],["perfilig","Perfil"],["comentarios","Comentários"],["respostas","Respostas prontas"],["pilares","Pilares"]]],
-    ["biblioteca",[["ideias","Ideias"],["materiais","Materiais"],["inspiracao","Datas especiais"]]]
+    ["instagram",[["metricas","Métricas"],["perfilig","Perfil"],["respostas","Respostas prontas"],["pilares","Pilares"]]],
+    ["biblioteca",[["materiais","Materiais"],["inspiracao","Datas especiais"]]]
   ];
   function groupOf(s){ for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i][1].some(function(x){return x[0]===s;})) return GROUPS[i]; } return null; }
   function renderSubnav(){
@@ -3992,7 +4026,7 @@ table.pl td{text-align:center;padding:0}
   }
 
   /* ---------- roteiro automático para ideias novas ---------- */
-  var draftQ=[], draftBusy=false, draftDone={}, draftCount=0;
+  var draftQ=[], draftBusy=false, draftDone={}, draftCount=0, draftCur=null;
   function scanDrafts(){
     if(!sampleFn||!loaded) return;
     var lim=Date.now()-3*DAY;
@@ -4001,7 +4035,7 @@ table.pl td{text-align:center;padding:0}
   }
   async function runDrafts(){
     if(draftBusy||!draftQ.length||draftCount>=6) return;
-    draftBusy=true; var id=draftQ.shift(); draftDone[id]=1; draftCount++;
+    draftBusy=true; var id=draftQ.shift(); draftDone[id]=1; draftCount++; draftCur=id; if(sec==="hoje") render();
     var it=items[id];
     if(it){
       try{
@@ -4011,7 +4045,7 @@ table.pl td{text-align:center;padding:0}
         else if(cur){ var n2=normalize(cur); n2.aiTried=Date.now(); await put(n2); }
       }catch(e){ if(e&&e.code==="rate_limited"){ draftQ.unshift(id); delete draftDone[id]; draftBusy=false; setTimeout(runDrafts,60000); return; } }
     }
-    draftBusy=false; setTimeout(runDrafts,1500);
+    draftBusy=false; draftCur=null; if(sec==="hoje") render(); setTimeout(runDrafts,1500);
   }
   setInterval(scanDrafts,5000);
   function renderAiDraft(it){
@@ -4111,6 +4145,97 @@ table.pl td{text-align:center;padding:0}
     var T=e.target, d=T.dataset||{};
     if(d.qrtext!==undefined){ var L=qrList().slice(), i=Number(d.qrtext); if(L[i]){ L[i]=Object.assign({},L[i],{text:T.value}); qrSave(L); } return; }
     if(d.hlname!==undefined||d.hlcontent!==undefined){ var H=(profile.highlights||[]).slice(), k=Number(d.hlname!==undefined?d.hlname:d.hlcontent); if(H[k]){ H[k]=Object.assign({},H[k],d.hlname!==undefined?{name:T.value}:{content:T.value}); profile.highlights=H; clearTimeout(hlT); hlT=setTimeout(saveProfile,800); } }
+  });
+
+  /* ================= v7: Hoje enxuto e tela de roteiro ================= */
+  var rotId=null, rotBusy=false, rotPrev=null, genningId=null;
+  function ideasNoScript(){ return active().filter(function(x){return x.status==="ideia"&&!(x.script||"").trim();}).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);}); }
+  function ideaCard(x){
+    var d=x.aiDraft&&x.aiDraft.script, writing=genningId===x.id||draftCur===x.id||draftQ.indexOf(x.id)>=0;
+    var p=x.pillar||guessPillar(x);
+    var h='<article class="ic'+(d?" ready":"")+'">'+(p?'<span class="pill accent">'+esc(PNAME[p])+'</span>':'')+'<h3>'+esc(x.title)+'</h3>';
+    if(d) h+='<p class="ic-s">Roteiro escrito pela IA</p><button type="button" class="btn-red" data-rot="'+esc(x.id)+'">Ver roteiro</button>';
+    else if(writing&&sampleFn) h+='<p class="ic-s"><span class="spin"></span>Escrevendo roteiro…</p>';
+    else if(sampleFn) h+='<div class="row"><button type="button" class="btn small primary" data-rotgen="'+esc(x.id)+'">Gerar roteiro</button><button type="button" class="btn small" data-occ="'+esc(x.id)+'">Escrever eu mesma</button></div>';
+    else h+='<p class="ic-s">Abra no computador (claude.ai) para a IA escrever o roteiro.</p><button type="button" class="btn small" data-occ="'+esc(x.id)+'">Escrever eu mesma</button>';
+    return h+'</article>';
+  }
+  function renderHoje2(){
+    var all2=ideasNoScript(), ready=all2.filter(function(x){return x.aiDraft&&x.aiDraft.script;}), wait=all2.filter(function(x){return !(x.aiDraft&&x.aiDraft.script);});
+    var h='<form class="idea-in" id="ideaForm" autocomplete="off"><input id="ideaTitle" maxlength="160" placeholder="Tive uma ideia de vídeo…" aria-label="Anotar ideia de vídeo"><button type="submit" class="btn-red">Anotar</button></form>';
+    if(ready.length) h+='<h2 class="capt">Roteiro pronto para revisar</h2><div class="ic-grid">'+ready.slice(0,6).map(ideaCard).join("")+'</div>';
+    if(wait.length) h+='<h2 class="capt soft">Ideias esperando roteiro</h2><div class="ic-grid">'+wait.slice(0,4).map(ideaCard).join("")+'</div>'+(wait.length>4?'<button class="link" type="button" data-hjtab="ideia">Ver as '+wait.length+' ideias</button>':'');
+    if(!ready.length&&!wait.length) h+='<div class="empty" style="margin:14px 0">Anote uma ideia acima e a IA escreve o roteiro para você revisar.</div>';
+    var g=gravarHojeHtml(); if(g) h+=g.replace('<h2>Gravar hoje</h2>','<h2 class="capt">Gravar hoje</h2>');
+    h+=metaHtml();
+    h+='<div class="row" style="justify-content:space-between;margin-top:4px"><button class="link" type="button" data-sec="banco">Banco de roteiros</button><button class="link" type="button" data-sec="metricas">Números do Instagram</button></div>';
+    $("#view").innerHTML=h;
+  }
+  async function genOne(id,instr,base){
+    if(!sampleFn) return null;
+    var it=items[id]; if(!it) return null;
+    var ask=base?("Reescreva este roteiro aplicando o ajuste pedido, mantendo o assunto e a ideia. AJUSTE: "+instr+"\n\nROTEIRO ATUAL:\nTexto da capa: "+(base.onscreen||"")+"\nGancho: "+(base.hook||"")+"\nRoteiro:\n"+(base.script||"")+"\nLegenda: "+(base.caption||""))
+      :("Escreva o roteiro desta ideia que ela anotou: \""+it.title+"\""+(it.theme?" (tema: "+it.theme+")":"")+". Mantenha a ideia dela, não troque o assunto."+(instr?" "+instr:""));
+    var out=await sampleFn.json(scriptPrompt(1,ask),{cache:false});
+    var o=out&&Array.isArray(out.items)?out.items[0]:null;
+    if(!o||!o.script) throw {code:"invalid_json"};
+    return {hook:String(o.hook||""),onscreen:String(o.onscreen||""),script:String(o.script),caption:String(o.caption||""),hashtags:String(o.hashtags||""),at:Date.now(),pillar:PNAME[o.pillar]?o.pillar:""};
+  }
+  async function saveDraft(id,d){ var cur=items[id]; if(!cur) return; var n=normalize(cur); n.aiDraft=d; n.aiTried=Date.now(); if(!n.pillar&&d.pillar) n.pillar=d.pillar; await put(n); }
+  function curDraft(){
+    var it=items[rotId]; if(!it) return null;
+    if(it.aiDraft&&it.aiDraft.script) return it.aiDraft;
+    var sc=String(it.script||""), cm=/\n*TEXTO NA CAPA: ([^\n]*)\s*$/.exec(sc);
+    return {hook:it.hook,onscreen:cm?cm[1]:"",script:cm?sc.slice(0,cm.index):sc,caption:it.caption,hashtags:it.hashtags};
+  }
+  function readEdits(){ var d=Object.assign({},curDraft()||{}); var f=function(s){var el=$(s); return el?el.value:null;}; if(f("#rt_cap")!==null) d.onscreen=f("#rt_cap"); if(f("#rt_hook")!==null) d.hook=f("#rt_hook"); if(f("#rt_script")!==null) d.script=f("#rt_script"); if(f("#rt_caption")!==null) d.caption=f("#rt_caption"); return d; }
+  function renderRoteiro(){
+    var it=items[rotId];
+    if(!it){ sec="hoje"; renderHoje2(); return; }
+    var ae=document.activeElement; if(ae&&$("#view").contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)&&$("#view").dataset.sec==="roteiro"&&$("#view").dataset.rot===rotId) return;
+    $("#view").dataset.sec="roteiro"; $("#view").dataset.rot=rotId;
+    var d=curDraft()||{}, p=it.pillar||d.pillar||guessPillar(it);
+    var secs=Math.round(String(d.script||"").replace(/\[[^\]]*\]/g," ").split(/\s+/).filter(Boolean).length/2.6);
+    var h='<button type="button" class="link" data-sec="hoje">← Voltar</button>';
+    h+='<div class="rt"><div class="rt-prev"><div class="rt-phone"><span>'+esc(d.onscreen||it.title)+'</span></div><p class="hint">Prévia da capa no seu estilo</p></div><div class="rt-body">';
+    h+=(p?'<span class="pill accent">'+esc(PNAME[p])+'</span> ':'')+'<span class="hint">'+(secs?"cerca de "+secs+" s falando":"")+'</span><h2 class="rt-t">'+esc(it.title)+'</h2>';
+    h+='<label class="rt-l" for="rt_cap">Texto da capa</label><input id="rt_cap" value="'+esc(d.onscreen||"")+'" maxlength="80">';
+    h+='<label class="rt-l" for="rt_hook">Gancho (primeiros 3 segundos)</label><textarea id="rt_hook" rows="2">'+esc(d.hook||"")+'</textarea>';
+    h+='<label class="rt-l" for="rt_script">Roteiro</label><textarea id="rt_script" rows="12">'+esc(d.script||"")+'</textarea>';
+    h+='<details><summary>Legenda e hashtags</summary><div class="inner"><textarea id="rt_caption" rows="5">'+esc((d.caption||"")+(d.hashtags?"\n\n"+d.hashtags:""))+'</textarea></div></details>';
+    if(sampleFn){
+      h+='<p class="rt-l">Ajustar com a IA</p><div class="chips">'+["Mais curto","Mais engraçado","Mais direto","Outro gancho","Outra capa","Mais fácil de gravar"].map(function(a){return '<button type="button" class="chip pick" data-rtadj="'+esc(a)+'"'+(rotBusy?" disabled":"")+'>'+esc(a)+'</button>';}).join("")+'</div>';
+      h+='<form class="rt-ask" id="rtAsk"><input id="rt_ask" placeholder="Outro ajuste: ex. citar o plantão de ontem" maxlength="200"><button type="submit" class="btn small"'+(rotBusy?" disabled":"")+'>Pedir</button></form>';
+      if(rotBusy) h+='<p class="hint"><span class="spin"></span>Reescrevendo…</p>';
+      if(rotPrev) h+='<button type="button" class="link" data-rtundo="1">Voltar à versão anterior</button>';
+    }
+    h+='<button type="button" class="btn-red big" data-rtok="1">Aprovar e mandar para gravar</button><div class="row" style="margin-top:8px"><button type="button" class="btn small" data-occ="'+esc(it.id)+'">Abrir ficha completa</button>'+(sampleFn?'<button type="button" class="btn small" data-rtnew="1"'+(rotBusy?" disabled":"")+'>Gerar outro roteiro</button>':'')+'</div>';
+    h+='</div></div>';
+    $("#view").innerHTML=h;
+  }
+  async function rtAdjust(instr,fresh){
+    if(rotBusy||!rotId) return; var id=rotId, base=readEdits();
+    rotBusy=true; delete $("#view").dataset.rot; render();
+    try{ var d=await genOne(id,instr,fresh?null:base); rotPrev=base; await saveDraft(id,d); }catch(e){ var m=sampleErr(e); if(m) toast(m); }
+    rotBusy=false; if(sec==="roteiro"){ delete $("#view").dataset.rot; render(); }
+  }
+  document.addEventListener("submit",async function(e){
+    if(e.target.id==="ideaForm"){ e.preventDefault(); var v=$("#ideaTitle").value.trim(); if(!v){ $("#ideaTitle").focus(); return; } var ni=newItem(v.slice(0,160)); ni.pillar=guessPillar(ni); await put(ni); $("#ideaTitle").value=""; toast(sampleFn?"Ideia anotada. A IA já está escrevendo o roteiro.":"Ideia anotada.",undoCreated([ni.id])); setTimeout(scanDrafts,300); return; }
+    if(e.target.id==="rtAsk"){ e.preventDefault(); var q2=$("#rt_ask").value.trim(); if(q2) rtAdjust(q2); return; }
+  });
+  document.addEventListener("click",async function(e){
+    var T=e.target, b;
+    if((b=T.closest("[data-rot]"))){ rotId=b.dataset.rot; rotPrev=null; sec="roteiro"; delete $("#view").dataset.rot; render(); window.scrollTo(0,0); return; }
+    if((b=T.closest("[data-rotgen]"))){ var id=b.dataset.rotgen; genningId=id; render(); try{ var d=await genOne(id); await saveDraft(id,d); toast("Roteiro pronto."); }catch(err){ var m=sampleErr(err); if(m) toast(m); } genningId=null; if(sec==="hoje") render(); return; }
+    if((b=T.closest("[data-rtadj]"))){ rtAdjust(b.dataset.rtadj); return; }
+    if(T.closest("[data-rtnew]")){ rtAdjust("Escreva um roteiro totalmente novo para esta ideia, com outro ângulo.",true); return; }
+    if(T.closest("[data-rtundo]")&&rotPrev){ await saveDraft(rotId,rotPrev); rotPrev=null; delete $("#view").dataset.rot; render(); return; }
+    if(T.closest("[data-rtok]")){
+      var it=items[rotId]; if(!it) return; var d2=readEdits(), prev=snap(it), n=normalize(it);
+      var cap=String(d2.caption||""), tags=d2.hashtags||""; var m2=cap.match(/\n\n((?:#\S+\s*)+)$/); if(m2){ tags=m2[1].trim(); cap=cap.slice(0,m2.index); }
+      n.hook=String(d2.hook||"").trim(); n.script=String(d2.script||"").trim()+(d2.onscreen?"\n\nTEXTO NA CAPA: "+d2.onscreen:""); n.caption=cap.trim(); n.hashtags=String(tags).trim(); n.status="pronto"; n.updatedAt=Date.now(); if(!n.pillar) n.pillar=d2.pillar||guessPillar(n); n.aiDraft=null;
+      await put(n); toast("Aprovado! Está em Gravar hoje.",undoPut(prev)); rotId=null; sec="hoje"; render(); window.scrollTo(0,0); return;
+    }
   });
 
   initStore();
