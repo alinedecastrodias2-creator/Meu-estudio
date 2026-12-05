@@ -855,14 +855,14 @@ h2.capt.soft{box-shadow:none}
 .pill.lv-medio{background:#fdebd3!important;color:#b85c00!important}
 .pill.lv-dificil{background:#fbdedb!important;color:#b8261e!important}
 .pill.lv::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0;background:currentColor}
-body[data-sec="videos"] #tabsArea{margin-top:6px}
-body[data-sec="videos"] .tabs{gap:4px;padding:0 2px;margin:0;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
-body[data-sec="videos"] .tabs::-webkit-scrollbar{display:none}
-body[data-sec="videos"] .tab,:root[data-theme="light"] body[data-sec="videos"] .tab{border:0;border-radius:16px 16px 0 0;background:rgba(255,255,255,.55);color:var(--ink-soft);box-shadow:none;padding:11px 16px 10px;font-weight:700;font-size:.88rem}
-body[data-sec="videos"] .tab[aria-selected="true"],:root[data-theme="light"] body[data-sec="videos"] .tab[aria-selected="true"]{background:#ffe8ee;color:var(--accent);box-shadow:none;padding-bottom:13px}
-body[data-sec="videos"] .tab .n{background:#fff;border-radius:999px;padding:1px 7px;font-size:.75rem;opacity:1}
-body[data-sec="videos"] #view{background:#ffe8ee;border-radius:0 22px 22px 22px;padding:14px;min-height:120px}
-body[data-sec="videos"] #view .empty{background:#fff;border:0}
+body[data-page="videos"] #tabsArea{margin-top:6px}
+body[data-page="videos"] .tabs{gap:4px;padding:0 2px;margin:0;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+body[data-page="videos"] .tabs::-webkit-scrollbar{display:none}
+body[data-page="videos"] .tab,:root[data-theme="light"] body[data-page="videos"] .tab{border:0;border-radius:16px 16px 0 0;background:rgba(255,255,255,.55);color:var(--ink-soft);box-shadow:none;padding:11px 16px 10px;font-weight:700;font-size:.88rem}
+body[data-page="videos"] .tab[aria-selected="true"],:root[data-theme="light"] body[data-page="videos"] .tab[aria-selected="true"]{background:#ffe8ee;color:var(--accent);box-shadow:none;padding-bottom:13px}
+body[data-page="videos"] .tab .n{background:#fff;border-radius:999px;padding:1px 7px;font-size:.75rem;opacity:1}
+body[data-page="videos"] #view{background:#ffe8ee;border-radius:0 22px 22px 22px;padding:14px;min-height:120px}
+body[data-page="videos"] #view .empty{background:#fff;border:0}
 .rl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .rl button,.rl .rl-w{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:var(--paper);border-radius:16px;padding:12px 14px;color:var(--ink)}
 .rl button:hover{background:#ffeef2}
@@ -1814,7 +1814,7 @@ body[data-sec="videos"] #view .empty{background:#fff;border:0}
     document.querySelectorAll("#bnav [data-sec], #side [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#menuBtn").setAttribute("aria-selected",String(extra.indexOf(sec)>=0));
     var NAMES={roteiro:"Gerar roteiro",hoje:"Início",seguidores:"Seguidores",criar:"Criar",comentarios:"Comentários",pilares:"Pilares",banco:"Banco de roteiros",voz:"Minha voz",perfilig:"Perfil do Instagram",respostas:"Respostas prontas",videos:"Vídeos",ideias:"Ideias",agenda:"Agenda",metricas:"Métricas",dificuldade:"Por dificuldade",ganchos:"Ganchos e Temas",inspiracao:"Datas especiais",materiais:"Materiais de apoio",perfil:"Meu perfil",lixo:"Lixo"};
-    $("#topTitle").textContent=NAMES[sec]||""; document.body.dataset.sec=sec;
+    $("#topTitle").textContent=NAMES[sec]||""; document.body.dataset.page=sec;
     document.querySelectorAll("#moreList [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#addArea").style.display = sec==="videos"?"block":"none";
     $("#tabsArea").style.display = sec==="videos"?"block":"none";
