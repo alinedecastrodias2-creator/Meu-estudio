@@ -847,6 +847,40 @@ h2.capt.soft{box-shadow:none}
 .fdl .l{color:#9b7b86}
 .fdl .n{text-align:right;font-weight:800}
 @media(max-width:520px){.fdl li{grid-template-columns:56px 1fr 74px;row-gap:2px}.fdl .l{grid-column:2}.fdl .n{grid-row:1/3;grid-column:3}}
+/* v8.2: títulos legíveis, cores de dificuldade, abas em pasta, lista de prontos, novo vídeo */
+.card h3,.ic h3,.bk-b h3,.tk-top h3,.rt-t{font-family:var(--font-body);font-weight:700;letter-spacing:0}
+.card h3{font-size:1.05rem;line-height:1.3}
+.tk-top h3{font-size:1.15rem;line-height:1.25}
+.pill.lv-facil{background:#dcf2e2!important;color:#1b7a3a!important}
+.pill.lv-medio{background:#fdebd3!important;color:#b85c00!important}
+.pill.lv-dificil{background:#fbdedb!important;color:#b8261e!important}
+.pill.lv::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0;background:currentColor}
+body[data-sec="videos"] #tabsArea{margin-top:6px}
+body[data-sec="videos"] .tabs{gap:4px;padding:0 2px;margin:0;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+body[data-sec="videos"] .tabs::-webkit-scrollbar{display:none}
+body[data-sec="videos"] .tab,:root[data-theme="light"] body[data-sec="videos"] .tab{border:0;border-radius:16px 16px 0 0;background:rgba(255,255,255,.55);color:var(--ink-soft);box-shadow:none;padding:11px 16px 10px;font-weight:700;font-size:.88rem}
+body[data-sec="videos"] .tab[aria-selected="true"],:root[data-theme="light"] body[data-sec="videos"] .tab[aria-selected="true"]{background:#ffe8ee;color:var(--accent);box-shadow:none;padding-bottom:13px}
+body[data-sec="videos"] .tab .n{background:#fff;border-radius:999px;padding:1px 7px;font-size:.75rem;opacity:1}
+body[data-sec="videos"] #view{background:#ffe8ee;border-radius:0 22px 22px 22px;padding:14px;min-height:120px}
+body[data-sec="videos"] #view .empty{background:#fff;border:0}
+.rl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rl button,.rl .rl-w{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:var(--paper);border-radius:16px;padding:12px 14px;color:var(--ink)}
+.rl button:hover{background:#ffeef2}
+.rl .rl-t{flex:1;min-width:0}
+.rl .rl-t b{display:block;font-size:.98rem;line-height:1.3;overflow-wrap:anywhere}
+.rl .rl-t span{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+.rl .rl-s{flex:none;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#fff;color:var(--ink)}
+.rl .rl-s.rev{background:var(--accent);color:#fff}
+.rl .rl-s.ok{background:#dcf2e2;color:#1b7a3a}
+.rl .chev{flex:none;width:18px;height:18px;fill:none;stroke:var(--ink-soft);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nv{display:flex;gap:8px;align-items:center;background:var(--paper);border:2px dashed #f3b9c6;border-radius:20px;padding:8px}
+.nv:focus-within{border-style:solid;border-color:var(--accent);background:#fff}
+.nv input{flex:1;min-width:0;border:0;background:transparent;outline:none;padding:10px 8px;font-size:1rem}
+:root[data-theme="light"] .nv input:focus{box-shadow:none}
+.nv button{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:14px;background:var(--cap-red);color:#fff;font-weight:700;padding:11px 16px;font-size:.95rem}
+.nv button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+/* sem ganchos por enquanto */
+.bk-hook,.hookq,label[for="cro_hook"],#cro_hook,#moreList [data-sec="ganchos"],.tk-hook{display:none!important}
 .oc{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fff;color:var(--cap-red);font-weight:800;font-size:.95rem;text-decoration:none;border-radius:999px;padding:11px 18px;box-shadow:0 10px 22px -12px rgba(0,0,0,.45)}
 .oc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ch-off a{color:var(--accent);font-weight:700}
@@ -886,15 +920,15 @@ h2.capt.soft{box-shadow:none}
     </form>
   </div>
 
-  <div id="tabsArea"><nav class="tabs" role="tablist" id="tabs" aria-label="Etapas"></nav></div>
   <div id="filterArea">
     <div class="filters">
       <select id="themeFilter" aria-label="Filtrar por tema"></select>
     </div>
-    <div class="search"><input id="q" type="search" placeholder="Buscar por título, tema, roteiro, gancho ou legenda" aria-label="Buscar"></div>
+    <div class="search"><input id="q" type="search" placeholder="Buscar por título, tema, roteiro ou legenda" aria-label="Buscar"></div>
     <label class="chk" id="compactWrap" style="margin:8px 0 0"><input type="checkbox" id="compactBy"> Encurtar</label>
   </div>
   <nav class="subnav" id="subnav" aria-label="Partes desta seção" hidden></nav>
+  <div id="tabsArea"><nav class="tabs" role="tablist" id="tabs" aria-label="Etapas"></nav></div>
   <main id="view"></main>
 </div>
 
@@ -929,9 +963,9 @@ h2.capt.soft{box-shadow:none}
     <datalist id="themeList"></datalist>
     <div class="diff"><span class="dl">Dificuldade da gravação <span class="req">(obrigatório)</span></span><div class="dgrp" data-diff="recLevel"><button type="button" class="dbox" data-level="facil" aria-pressed="false"><i></i>Fácil</button><button type="button" class="dbox" data-level="medio" aria-pressed="false"><i></i>Médio</button><button type="button" class="dbox" data-level="dificil" aria-pressed="false"><i></i>Difícil</button></div></div>
     <div class="diff"><span class="dl">Dificuldade da edição <span class="req">(obrigatório)</span></span><div class="dgrp" data-diff="editLevel"><button type="button" class="dbox" data-level="facil" aria-pressed="false"><i></i>Fácil</button><button type="button" class="dbox" data-level="medio" aria-pressed="false"><i></i>Médio</button><button type="button" class="dbox" data-level="dificil" aria-pressed="false"><i></i>Difícil</button></div></div>
-    <div class="field"><label for="f_hook">Gancho (primeiros 3 segundos)</label><input id="f_hook" maxlength="200">
+    <div class="field" hidden style="display:none"><label for="f_hook">Gancho (primeiros 3 segundos)</label><input id="f_hook" maxlength="200">
       <div class="row"><button class="btn small btn-blue" type="button" id="f_savehook">Guardar este gancho no banco</button><button class="btn small btn-green" type="button" id="f_valid">Ganchos validados</button></div></div>
-    <details id="hookChk">
+    <details id="hookChk" hidden style="display:none">
       <summary>Checklist do gancho <span class="pill" id="hookChkN">0 de 5</span></summary>
       <div class="inner">
         <div class="check"><input type="checkbox" id="hc1" disabled><label for="hc1" id="hc1l">Começa direto, sem "oi gente" nem apresentação</label></div>
@@ -942,7 +976,7 @@ h2.capt.soft{box-shadow:none}
         <span class="hint">Os dois primeiros itens são conferidos sozinhos conforme você escreve o gancho. Os outros três você marca.</span>
       </div>
     </details>
-    <details id="ctaBox">
+    <details id="ctaBox" hidden style="display:none">
       <summary>Fechamento que gera envio</summary>
       <div class="inner">
         <div class="field"><label for="cta_who">Quem precisa ver esse vídeo?</label><input id="cta_who" maxlength="80" placeholder="Ex.: amiga que vive no &quot;estudo amanhã&quot;"></div>
@@ -953,14 +987,13 @@ h2.capt.soft{box-shadow:none}
     </details>
     <div class="field"><label for="f_script">Descrição e roteiro</label>
       <div id="aiDraftBox"></div>
+      <textarea id="f_ctx" rows="3" maxlength="1500" hidden style="display:none"></textarea>
+      <div class="row" hidden style="display:none"><select id="f_tpl" aria-label="Modelo de roteiro"></select><button class="btn small" type="button" id="f_tplgo">Inserir modelo</button></div>
+      <textarea id="f_script" rows="8" placeholder="Escreva a fala completa ou só os tópicos. Ou toque em Gerar roteiro e a IA escreve a partir do título."></textarea>
       <div class="gen" id="genBox">
-        <label for="f_ctx" class="mini">Contexto do vídeo</label>
-        <textarea id="f_ctx" rows="3" maxlength="1500" placeholder="Como você quer que esse vídeo seja? Ex.: tom leve, mostrar a rotina de plantão, uns 40 segundos, terminar pedindo para salvar"></textarea>
         <div class="row"><button class="btn small primary" type="button" id="f_gen">Gerar roteiro</button><button class="btn small" type="button" id="f_regen" hidden>Trocar roteiro</button><button class="btn small ghost" type="button" id="f_undo" hidden>Voltar ao anterior</button></div>
         <div class="hint" id="f_genWhy" hidden></div>
-      </div>
-      <div class="row"><select id="f_tpl" aria-label="Modelo de roteiro" style="flex:1;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)"></select><button class="btn small" type="button" id="f_tplgo">Inserir modelo</button></div>
-      <textarea id="f_script" rows="8" placeholder="Escreva a fala completa ou só os tópicos.&#10;Exemplo:&#10;1. Abertura: a pergunta ou frase que prende&#10;2. Explicação: 2 a 3 pontos, um de cada vez&#10;3. Fechamento: resumo e o que a pessoa faz agora (salvar, comentar)"></textarea></div>
+      </div></div>
 
     <details id="matBox">
       <summary>Material de apoio</summary>
@@ -992,7 +1025,7 @@ h2.capt.soft{box-shadow:none}
       <summary>Checklist</summary>
       <div class="inner" id="chkBox"></div>
     </details>
-    <details>
+    <details hidden style="display:none">
       <summary>Datas</summary>
       <div class="inner">
         <div class="two">
@@ -1751,7 +1784,7 @@ h2.capt.soft{box-shadow:none}
     document.querySelectorAll("#bnav [data-sec], #side [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#menuBtn").setAttribute("aria-selected",String(extra.indexOf(sec)>=0));
     var NAMES={roteiro:"Gerar roteiro",hoje:"Início",seguidores:"Seguidores",criar:"Criar",comentarios:"Comentários",pilares:"Pilares",banco:"Banco de roteiros",voz:"Minha voz",perfilig:"Perfil do Instagram",respostas:"Respostas prontas",videos:"Vídeos",ideias:"Ideias",agenda:"Agenda",metricas:"Métricas",dificuldade:"Por dificuldade",ganchos:"Ganchos e Temas",inspiracao:"Datas especiais",materiais:"Materiais de apoio",perfil:"Meu perfil",lixo:"Lixo"};
-    $("#topTitle").textContent=NAMES[sec]||"";
+    $("#topTitle").textContent=NAMES[sec]||""; document.body.dataset.sec=sec;
     document.querySelectorAll("#moreList [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#addArea").style.display = sec==="videos"?"block":"none";
     $("#tabsArea").style.display = sec==="videos"?"block":"none";
@@ -1792,7 +1825,7 @@ h2.capt.soft{box-shadow:none}
     var ds="";
     KINDS.forEach(function(k){ if(it[k.field]) ds+='<div class="when">'+k.label+': '+esc(whenText(it[k.field]))+'</div>'; });
     if(!ds) ds='<div class="when">Sem datas marcadas</div>';
-    var snip=(it.hook||it.script||"").replace(/\s+/g," ").slice(0,150);
+    var snip=(it.script||"").replace(/\s+/g," ").slice(0,150);
     var pick = selectable ? '<label class="pick"><input type="checkbox" data-sel="'+esc(it.id)+'"'+(sel[it.id]?" checked":"")+'> Incluir no lote de gravação</label>' : "";
     var btns="";
     if(st.next) btns+='<button class="btn primary small" data-act="advance">'+st.next+'</button>';
@@ -2848,7 +2881,7 @@ h2.capt.soft{box-shadow:none}
     if(genBusy) return;
     var title=$("#f_title").value.trim(), ctx=$("#f_ctx").value.trim(), cur=$("#f_script").value;
     if(!sampleFn){ var wn=$("#f_genWhy"); wn.textContent="O Claude só escreve roteiros quando o Meu Estúdio é aberto pela página do Claude (claude.ai). Aqui no app não dá. Seu contexto fica salvo: gere o roteiro na página do Claude e ele aparece aqui depois da sincronização."; wn.hidden=false; return; }
-    if(!title&&!ctx){ toast("Escreva o título ou o contexto do vídeo primeiro."); $("#f_ctx").focus(); return; }
+    if(!title&&!ctx){ toast("Escreva o título do vídeo primeiro."); $("#f_title").focus(); return; }
     genBusy=true; var gb=$("#f_gen"), rb=$("#f_regen"); gb.disabled=true; rb.disabled=true; var gt=gb.textContent; (swap?rb:gb).textContent="Escrevendo…";
     var out=null;
     try{
@@ -3990,7 +4023,7 @@ h2.capt.soft{box-shadow:none}
   var GROUPS=[
     ["hoje",[["hoje","Início"]]],
     ["videos",[["videos","Lista"],["agenda","Agenda"],["dificuldade","Por dificuldade"]]],
-    ["criar",[["banco","Banco de roteiros"],["criar","Roteiro e legenda"],["ganchos","Ganchos e temas"],["voz","Minha voz"]]],
+    ["criar",[["banco","Banco de roteiros"],["criar","Roteiro e legenda"],["voz","Minha voz"]]],
     ["instagram",[["metricas","Métricas"],["seguidores","Seguidores"],["perfilig","Perfil"],["respostas","Respostas prontas"],["pilares","Pilares"]]],
     ["biblioteca",[["materiais","Materiais"],["inspiracao","Datas especiais"]]]
   ];
@@ -4403,7 +4436,7 @@ h2.capt.soft{box-shadow:none}
 
   /* ================= v8: Início em dashboard, conversa de roteiro, seguidores ================= */
   var CLAUDE_URL="https://claude.ai/artifact/Ppu5wXRr2hdLffU3BLfz5g";
-  var CHIPS8=["Mais curto","Mais engraçado","Mais direto","Outro gancho","Outra capa","Mais fácil de gravar"];
+  var CHIPS8=["Mais curto","Mais engraçado","Mais direto","Outra capa","Mais fácil de gravar"];
   var MES8=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   var rtEdit=false, rtRej=false, genDraft="", askDraft="", folPer=30, folFrom="", folTo="", mic8=null, mic8Sel="";
   var IC_MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
@@ -4508,13 +4541,16 @@ h2.capt.soft{box-shadow:none}
       (sampleFn?'':'<p class="b-note">Por aqui a ideia fica só anotada. Para a IA escrever o roteiro, abra o Meu Estúdio pelo Claude.</p><a class="oc" href="'+CLAUDE_URL+'" target="_blank" rel="noopener">Abrir no Claude, com IA'+IC_SEND+'</a>')+'</section>';
     var ideas=ideasNoScript(), drafts=ideas.filter(function(x){return x.aiDraft&&x.aiDraft.script;}), writing=ideas.filter(function(x){return !(x.aiDraft&&x.aiDraft.script)&&(genningId===x.id||draftCur===x.id||draftQ.indexOf(x.id)>=0||(rotBusy&&rotId===x.id));});
     var ready=active().filter(function(x){return x.status==="pronto";}).sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);});
-    var cards=drafts.map(function(x){ return '<button type="button" class="rp" data-rot="'+esc(x.id)+'"><span class="rp-cov"><span class="rp-tag">Revisar</span><span>'+esc(capOf(x))+'</span></span><b>'+esc(x.title)+'</b>'+((x.pillar||guessPillar(x))?'<span class="pill accent">'+esc(PNAME[x.pillar||guessPillar(x)])+'</span>':'')+'<span class="rp-go">Revisar →</span></button>'; })
-      .concat(writing.map(function(x){ return '<div class="rp"><span class="rp-cov"><span class="rp-tag">IA</span><span>'+esc(x.title)+'</span></span><b>'+esc(x.title)+'</b><span class="ic-s" style="padding:0 4px"><span class="spin"></span>Escrevendo…</span></div>'; }))
-      .concat(ready.slice(0,12).map(function(x){ return '<button type="button" class="rp" data-rot="'+esc(x.id)+'"><span class="rp-cov"><span class="rp-tag ok">Aprovado</span><span>'+esc(capOf(x))+'</span></span><b>'+esc(x.title)+'</b>'+(x.pillar?'<span class="pill accent">'+esc(PNAME[x.pillar])+'</span>':'')+'<span class="rp-go">Abrir →</span></button>'; }));
+    var CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    var row=function(x,tag,cls){ var p=x.pillar||guessPillar(x); return '<li><button type="button" data-rot="'+esc(x.id)+'"><span class="rl-t"><b>'+esc(x.title)+'</b>'+(p?'<span>'+esc(PNAME[p])+'</span>':'')+'</span><span class="rl-s '+cls+'">'+tag+'</span>'+CHEV+'</button></li>'; };
+    var cards=drafts.map(function(x){ return row(x,"Revisar","rev"); })
+      .concat(writing.map(function(x){ return '<li><div class="rl-w"><span class="rl-t"><b>'+esc(x.title)+'</b><span><span class="spin"></span>Escrevendo roteiro…</span></span></div></li>'; }))
+      .concat(ready.slice(0,12).map(function(x){ return row(x,"Aprovado","ok"); }));
     var waitN=ideas.length-drafts.length-writing.length;
     h+='<section class="bc s2"><div class="bc-h"><h2 class="capt">Roteiros PRONTOS</h2>'+(waitN>0?'<button type="button" class="bc-link" data-hjtab="ideia">'+waitN+(waitN===1?" ideia sem roteiro":" ideias sem roteiro")+'</button>':'')+'</div>'+
-      (cards.length?'<div class="rp-row">'+cards.join("")+'</div>':'<div class="rp-empty">Nenhum roteiro ainda. Conte uma ideia lá em cima e ele aparece aqui.</div>')+'</section>';
-    h+=followersCard()+metaCard()+'</div>';
+      (cards.length?'<ul class="rl">'+cards.join("")+'</ul>':'<div class="rp-empty">Nenhum roteiro ainda. Conte uma ideia lá em cima e ele aparece aqui.</div>')+'</section>';
+    h+=followersCard()+metaCard();
+    h+='<section class="bc s2"><h2 class="capt">Novo VÍDEO</h2><form class="nv" id="nvForm" autocomplete="off"><input id="nvTitle" maxlength="160" placeholder="Título do vídeo" aria-label="Título do novo vídeo" value="'+esc(nvDraft)+'"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button></form></section></div>';
     h+='<div class="qlinks"><button type="button" data-sec="banco">Banco de roteiros</button><button type="button" data-sec="metricas">Métricas</button><button type="button" data-sec="voz">Minha voz</button></div>';
     $("#view").innerHTML=h;
   }
@@ -4526,9 +4562,8 @@ h2.capt.soft{box-shadow:none}
     var h='<article class="tk"><div class="tk-top"><div class="tk-cov"><span>'+esc(d.onscreen||it.title)+'</span></div><div><span class="tk-n">TAKE '+n+'</span><h3>'+esc(it.title)+'</h3>'+(p?'<span class="pill accent">'+esc(PNAME[p])+'</span>':'')+(secs?'<span class="hint">cerca de '+secs+' s falando</span>':'')+'</div></div>';
     if(rtEdit){
       d=Object.assign({},d); if(editBuf.rt_cap!=null) d.onscreen=editBuf.rt_cap; if(editBuf.rt_hook!=null) d.hook=editBuf.rt_hook; if(editBuf.rt_script!=null) d.script=editBuf.rt_script; if(editBuf.rt_caption!=null){ d.caption=editBuf.rt_caption; d.hashtags=""; }
-      h+='<div class="tk-ed"><label for="rt_cap">Texto da capa</label><input id="rt_cap" value="'+esc(d.onscreen||"")+'" maxlength="80"><label for="rt_hook">Gancho (primeiros 3 segundos)</label><textarea id="rt_hook" rows="2">'+esc(d.hook||"")+'</textarea><label for="rt_script">Roteiro</label><textarea id="rt_script" rows="12">'+esc(d.script||"")+'</textarea><label for="rt_caption">Legenda e hashtags</label><textarea id="rt_caption" rows="5">'+esc((d.caption||"")+(d.hashtags?"\n\n"+d.hashtags:""))+'</textarea></div><div class="tk-tools"><button type="button" class="btn small primary" data-rtedit="1">Salvar edição</button></div>';
+      h+='<div class="tk-ed"><label for="rt_cap">Texto da capa</label><input id="rt_cap" value="'+esc(d.onscreen||"")+'" maxlength="80"><label for="rt_script">Roteiro</label><textarea id="rt_script" rows="12">'+esc(d.script||"")+'</textarea><label for="rt_caption">Legenda e hashtags</label><textarea id="rt_caption" rows="5">'+esc((d.caption||"")+(d.hashtags?"\n\n"+d.hashtags:""))+'</textarea></div><div class="tk-tools"><button type="button" class="btn small primary" data-rtedit="1">Salvar edição</button></div>';
     } else {
-      if(d.hook) h+='<div class="tk-hook"><span>GANCHO</span><p>'+esc(d.hook)+'</p></div>';
       h+='<div class="tk-scr">'+scriptHtml(d.script||"")+'</div>';
       if(d.caption||d.hashtags) h+='<details><summary>Legenda e hashtags</summary><div class="inner"><div class="tk-scr">'+esc((d.caption||"")+(d.hashtags?"\n\n"+d.hashtags:""))+'</div><button type="button" class="link" data-rtcopycap="1">Copiar legenda</button></div></details>';
       h+='<div class="tk-tools"><button type="button" class="link" data-rtedit="1">Editar texto</button></div>';
@@ -4550,13 +4585,13 @@ h2.capt.soft{box-shadow:none}
       else if(m.r==="s") h+='<div class="bub s">'+esc(m.t||"")+'</div>';
       else if(m.r==="ai"){ take++;
         if(i===lastAi) h+=takeCard(it,d.script?d:m.d,take,p);
-        else h+='<div class="tk-old"><div class="tk-cov"><span>'+esc(m.d&&m.d.onscreen||"")+'</span></div><div><b>Take '+take+'</b><p>'+esc(m.d&&(m.d.hook||m.d.script)||"")+'</p></div><button type="button" data-rttake="'+i+'">Usar este</button></div>'; }
+        else h+='<div class="tk-old"><div class="tk-cov"><span>'+esc(m.d&&m.d.onscreen||"")+'</span></div><div><b>Take '+take+'</b><p>'+esc(m.d&&m.d.script||"")+'</p></div><button type="button" data-rttake="'+i+'">Usar este</button></div>'; }
     });
     if(rotBusy) h+='<div class="bub t"><span class="spin"></span>Escrevendo o roteiro…</div>';
     else if(lastAi<0&&sampleFn) h+='<button type="button" class="btn-red big" data-rtfresh="1">Gerar roteiro</button>';
     if(lastAi>=0&&!rotBusy){
       if(sampleFn) h+='<div class="ch-chips">'+CHIPS8.map(function(a){return '<button type="button" data-rtchip="'+esc(a)+'">'+esc(a)+'</button>';}).join("")+'</div>';
-      if(rtRej) h+='<div class="ch-why"><b>Por que não ficou bom?</b>'+REJ.concat(["Gancho fraco","Muito longo"]).map(function(r){return '<button type="button" class="chip pick" data-rtwhy="'+esc(r)+'">'+esc(r)+'</button>';}).join("")+'<button type="button" class="link" data-rtrejx="1">Cancelar</button></div>';
+      if(rtRej) h+='<div class="ch-why"><b>Por que não ficou bom?</b>'+REJ.concat(["Muito longo"]).map(function(r){return '<button type="button" class="chip pick" data-rtwhy="'+esc(r)+'">'+esc(r)+'</button>';}).join("")+'<button type="button" class="link" data-rtrejx="1">Cancelar</button></div>';
       else h+='<div class="ch-act"><button type="button" class="btn-red" data-rtok="1">'+(it.status==="pronto"?"Salvar":"Aprovar")+'</button><button type="button" class="ch-rej" data-rtrej="1">Reprovar</button></div>';
     }
     h+='<div id="chatEnd"></div></div>';
@@ -4579,7 +4614,8 @@ h2.capt.soft{box-shadow:none}
   }
   var editBuf={};
   function splitCap(d){ d=Object.assign({},d); var cap=String(d.caption||""), m=cap.match(/\n\n((?:#\S+\s*)+)$/); if(m){ d.hashtags=m[1].trim(); d.caption=cap.slice(0,m.index); } return d; }
-  document.addEventListener("input",function(e){ var id=e.target.id; if(id==="genCtx") genDraft=e.target.value; else if(id==="rt_ask") askDraft=e.target.value; else if(/^rt_(cap|hook|script|caption)$/.test(id)) editBuf[id]=e.target.value; });
+  var nvDraft="";
+  document.addEventListener("input",function(e){ var id=e.target.id; if(id==="nvTitle") nvDraft=e.target.value; else if(id==="genCtx") genDraft=e.target.value; else if(id==="rt_ask") askDraft=e.target.value; else if(/^rt_(cap|hook|script|caption)$/.test(id)) editBuf[id]=e.target.value; });
   document.addEventListener("change",function(e){
     if(e.target.id==="folFrom"||e.target.id==="folTo"){ if(e.target.id==="folFrom") folFrom=e.target.value; else folTo=e.target.value; e.target.blur(); render(); }
   });
@@ -4589,6 +4625,7 @@ h2.capt.soft{box-shadow:none}
       if(!sampleFn){ $("#genCtx").value=""; toast("Ideia anotada. A IA escreve o roteiro quando você abrir pelo Claude.",undoCreated([ni.id])); return; }
       rotId=ni.id; sec="roteiro"; rtEdit=false; rtRej=false; askDraft=""; delete $("#view").dataset.rot; window.scrollTo(0,0);
       rtAsk("Contexto que ela deu para este vídeo (siga o assunto, o tom e a duração pedidos): \""+v+"\"",true,null); return; }
+    if(e.target.id==="nvForm"){ e.preventDefault(); var t=cleanLine($("#nvTitle").value); if(!t){ $("#nvTitle").focus(); return; } nvDraft=""; $("#nvTitle").value=""; var nit=newItem(t); await put(nit); openEditor(nit.id); return; }
     if(e.target.id==="rtAsk8"){ e.preventDefault(); stopMic8(); var q=$("#rt_ask").value.trim(); if(!q){ $("#rt_ask").focus(); return; } askDraft=""; $("#rt_ask").value=""; $("#rt_ask").blur(); rtAsk(q,false,{t:q}); return; }
   });
   document.addEventListener("click",async function(e){
