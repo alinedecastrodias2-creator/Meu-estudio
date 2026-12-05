@@ -847,6 +847,9 @@ h2.capt.soft{box-shadow:none}
 .fdl .l{color:#9b7b86}
 .fdl .n{text-align:right;font-weight:800}
 @media(max-width:520px){.fdl li{grid-template-columns:56px 1fr 74px;row-gap:2px}.fdl .l{grid-column:2}.fdl .n{grid-row:1/3;grid-column:3}}
+.oc{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fff;color:var(--cap-red);font-weight:800;font-size:.95rem;text-decoration:none;border-radius:999px;padding:11px 18px;box-shadow:0 10px 22px -12px rgba(0,0,0,.45)}
+.oc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ch-off a{color:var(--accent);font-weight:700}
 .fnote{font-size:.8rem;color:var(--ink-soft);margin:10px 2px 0;line-height:1.45}
 </style>
 </head>
@@ -4399,6 +4402,7 @@ h2.capt.soft{box-shadow:none}
   });
 
   /* ================= v8: Início em dashboard, conversa de roteiro, seguidores ================= */
+  var CLAUDE_URL="https://claude.ai/artifact/Ppu5wXRr2hdLffU3BLfz5g";
   var CHIPS8=["Mais curto","Mais engraçado","Mais direto","Outro gancho","Outra capa","Mais fácil de gravar"];
   var MES8=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   var rtEdit=false, rtRej=false, genDraft="", askDraft="", folPer=30, folFrom="", folTo="", mic8=null, mic8Sel="";
@@ -4501,7 +4505,7 @@ h2.capt.soft{box-shadow:none}
     var h='<div class="dh"><p class="dh-d">'+esc(dt)+'</p><h1 class="dh-t">'+greet+'</h1></div><div class="bento">';
     h+='<section class="b-hero s2"><h2 class="capt">Gerar ROTEIRO</h2><p>Conte a ideia do vídeo do jeito que vier: assunto, tom, duração. A IA escreve e vocês ajustam juntas, como numa conversa.</p>'+
       '<form class="gf" id="genForm" autocomplete="off"><textarea id="genCtx" rows="2" maxlength="1200" placeholder="Conte a ideia do vídeo…" aria-label="Ideia do vídeo">'+esc(genDraft)+'</textarea><div class="gf-a">'+micHtml("#genCtx","Falar a ideia")+'<button type="submit" class="gf-go">'+(sampleFn?"Gerar roteiro":"Anotar ideia")+IC_SEND+'</button></div></form>'+
-      (sampleFn?'':'<p class="b-note">Por aqui a ideia fica anotada. A IA escreve o roteiro quando você abrir o Meu Estúdio pelo Claude.</p>')+'</section>';
+      (sampleFn?'':'<p class="b-note">Por aqui a ideia fica só anotada. Para a IA escrever o roteiro, abra o Meu Estúdio pelo Claude.</p><a class="oc" href="'+CLAUDE_URL+'" target="_blank" rel="noopener">Abrir no Claude, com IA'+IC_SEND+'</a>')+'</section>';
     var ideas=ideasNoScript(), drafts=ideas.filter(function(x){return x.aiDraft&&x.aiDraft.script;}), writing=ideas.filter(function(x){return !(x.aiDraft&&x.aiDraft.script)&&(genningId===x.id||draftCur===x.id||draftQ.indexOf(x.id)>=0||(rotBusy&&rotId===x.id));});
     var ready=active().filter(function(x){return x.status==="pronto";}).sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);});
     var cards=drafts.map(function(x){ return '<button type="button" class="rp" data-rot="'+esc(x.id)+'"><span class="rp-cov"><span class="rp-tag">Revisar</span><span>'+esc(capOf(x))+'</span></span><b>'+esc(x.title)+'</b>'+((x.pillar||guessPillar(x))?'<span class="pill accent">'+esc(PNAME[x.pillar||guessPillar(x)])+'</span>':'')+'<span class="rp-go">Revisar →</span></button>'; })
@@ -4557,7 +4561,7 @@ h2.capt.soft{box-shadow:none}
     }
     h+='<div id="chatEnd"></div></div>';
     if(sampleFn) h+='<form class="composer" id="rtAsk8" autocomplete="off"><input id="rt_ask" maxlength="300" placeholder="Pedir ajuste…" aria-label="Pedir ajuste ao roteiro" value="'+esc(askDraft)+'">'+micHtml("#rt_ask","Falar o ajuste")+'<button type="submit" class="send" aria-label="Enviar"'+(rotBusy?" disabled":"")+'>'+IC_SEND+'</button></form>';
-    else h+='<p class="ch-off">Os ajustes com a IA funcionam quando você abre o Meu Estúdio pelo Claude. Aqui dá para editar o texto e aprovar.</p>';
+    else h+='<p class="ch-off">Os ajustes com a IA funcionam quando você abre o Meu Estúdio pelo Claude. Aqui dá para editar o texto e aprovar. <a href="'+CLAUDE_URL+'" target="_blank" rel="noopener">Abrir no Claude</a></p>';
     $("#view").innerHTML=h;
   }
   async function rtAsk(instr,fresh,userMsg){
