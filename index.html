@@ -881,6 +881,29 @@ body[data-sec="videos"] #view .empty{background:#fff;border:0}
 .nv button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 /* sem ganchos por enquanto */
 .bk-hook,.hookq,label[for="cro_hook"],#cro_hook,#moreList [data-sec="ganchos"],.tk-hook{display:none!important}
+.nv-tile{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:2px dashed #f3b9c6;background:var(--paper);border-radius:22px;padding:16px;color:var(--ink)}
+.nv-tile:hover{border-style:solid;border-color:var(--accent);background:#fff}
+.nv-tile:active{transform:scale(.99)}
+.nv-plus{flex:none;width:52px;height:52px;border-radius:16px;background:var(--cap-red);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -10px rgba(200,16,46,.7)}
+.nv-plus svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.nv-txt b{display:block;font-size:1.05rem}
+.nv-txt span{display:block;font-size:.84rem;color:var(--ink-soft);margin-top:2px}
+.bnav8{display:none}
+@media(max-width:899.98px){
+  .bnav8{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:6px 6px 8px;box-shadow:0 14px 34px -12px rgba(90,10,35,.35),0 0 0 1px var(--line)}
+  .bnav8 button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--ink-soft);font-size:.68rem;font-weight:700;padding:6px 2px;border-radius:14px}
+  .bnav8 button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bnav8 button[aria-selected="true"]{color:var(--accent)}
+  .bnav8 .bn-add{padding:0}
+  .bnav8 .bn-add span{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:linear-gradient(140deg,#e8193f,#a50b31);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 22px -8px rgba(200,16,46,.75),0 0 0 5px #fff6f4}
+  .bnav8 .bn-add svg{width:28px;height:28px;stroke:#fff;stroke-width:2.8}
+  .bnav8 .bn-add:active span{transform:scale(.94)}
+  .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+  .bar-fixed{bottom:calc(92px + env(safe-area-inset-bottom))}
+  .composer{bottom:calc(92px + env(safe-area-inset-bottom))}
+  body:has(.overlay.open) .bnav8,body:has(.side.open) .bnav8{display:none}
+}
 .oc{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fff;color:var(--cap-red);font-weight:800;font-size:.95rem;text-decoration:none;border-radius:999px;padding:11px 18px;box-shadow:0 10px 22px -12px rgba(0,0,0,.45)}
 .oc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ch-off a{color:var(--accent);font-weight:700}
@@ -900,6 +923,13 @@ body[data-sec="videos"] #view .empty{background:#fff;border:0}
   <button type="button" data-sec="lixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Lixo</button>
 </aside>
 <div class="side-scrim" id="sideScrim"></div>
+<nav class="bnav8" id="bnav8" aria-label="Navegação">
+  <button type="button" data-grp="hoje" data-sec="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button type="button" data-grp="videos" data-sec="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2v8l-4-2"/></svg>Vídeos</button>
+  <button type="button" class="bn-add" data-newvid="1" aria-label="Adicionar vídeo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+  <button type="button" data-grp="criar" data-sec="banco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Criar</button>
+  <button type="button" data-grp="instagram" data-sec="metricas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram</button>
+</nav>
 <div class="ctip" id="ctip" role="tooltip"></div>
 <div class="wrap">
   <div class="topbar"><button type="button" class="menubtn" id="menuBtn" aria-label="Abrir menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span id="topTitle"></span></div>
@@ -4030,7 +4060,7 @@ body[data-sec="videos"] #view .empty{background:#fff;border:0}
   function groupOf(s){ for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i][1].some(function(x){return x[0]===s;})) return GROUPS[i]; } return null; }
   function renderSubnav(){
     var g=groupOf(sec), el=$("#subnav");
-    document.querySelectorAll("#side [data-grp]").forEach(function(b){ b.setAttribute("aria-selected",String(!!g&&b.dataset.grp===g[0])); });
+    document.querySelectorAll("#side [data-grp], #bnav8 [data-grp]").forEach(function(b){ b.setAttribute("aria-selected",String(!!g&&b.dataset.grp===g[0])); });
     if(g){ var gb=document.querySelector('#side [data-grp="'+g[0]+'"]'); if(gb) gb.dataset.sec=sec; }
     if(!g||g[1].length<2){ el.hidden=true; el.innerHTML=""; return; }
     el.hidden=false;
@@ -4550,7 +4580,7 @@ body[data-sec="videos"] #view .empty{background:#fff;border:0}
     h+='<section class="bc s2"><div class="bc-h"><h2 class="capt">Roteiros PRONTOS</h2>'+(waitN>0?'<button type="button" class="bc-link" data-hjtab="ideia">'+waitN+(waitN===1?" ideia sem roteiro":" ideias sem roteiro")+'</button>':'')+'</div>'+
       (cards.length?'<ul class="rl">'+cards.join("")+'</ul>':'<div class="rp-empty">Nenhum roteiro ainda. Conte uma ideia lá em cima e ele aparece aqui.</div>')+'</section>';
     h+=followersCard()+metaCard();
-    h+='<section class="bc s2"><h2 class="capt">Novo VÍDEO</h2><form class="nv" id="nvForm" autocomplete="off"><input id="nvTitle" maxlength="160" placeholder="Título do vídeo" aria-label="Título do novo vídeo" value="'+esc(nvDraft)+'"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button></form></section></div>';
+    h+='<section class="bc s2"><h2 class="capt">Novo VÍDEO</h2><button type="button" class="nv-tile" data-newvid="1"><span class="nv-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="nv-txt"><b>Adicionar vídeo</b><span>Título, tema, dificuldade, material de apoio e roteiro</span></span></button></section></div>';
     h+='<div class="qlinks"><button type="button" data-sec="banco">Banco de roteiros</button><button type="button" data-sec="metricas">Métricas</button><button type="button" data-sec="voz">Minha voz</button></div>';
     $("#view").innerHTML=h;
   }
@@ -4631,6 +4661,7 @@ body[data-sec="videos"] #view .empty{background:#fff;border:0}
   document.addEventListener("click",async function(e){
     var T=e.target, b;
     if((b=T.closest("[data-mic]"))){ e.preventDefault(); if(mic8){ var same=mic8Sel===b.dataset.mic; stopMic8(); if(same) return; } startMic8(b.dataset.mic,b); return; }
+    if(T.closest("[data-newvid]")){ stopMic8(); openNewDraft(); return; }
     if(T.closest("[data-rot]")){ rtEdit=false; rtRej=false; askDraft=""; editBuf={}; return; }
     if((b=T.closest("[data-folper]"))){ var v=b.dataset.folper; folPer=v==="custom"?"custom":Number(v); render(); return; }
     if((b=T.closest("[data-rtchip]"))){ rtAsk(b.dataset.rtchip,false,{t:b.dataset.rtchip}); return; }
