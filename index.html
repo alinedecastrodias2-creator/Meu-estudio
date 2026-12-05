@@ -1824,7 +1824,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
   }
   function renderTabs(){
     var a=active(), html="";
-    html+='<button class="tab" role="tab" data-tab="todos" aria-selected="'+(tab==="todos"&&!q)+'">GERAL<span class="n">'+a.filter(function(x){return x.status!=="publicado";}).length+'</span></button>';
+    if(tab==="todos"||!BYKEY[tab]) tab="ideia";
     STATUS.forEach(function(s){
       var n=a.filter(function(x){return x.status===s.k;}).length;
       html+='<button class="tab" role="tab" data-tab="'+s.k+'" aria-selected="'+(tab===s.k&&!q)+'">'+s.tab+'<span class="n">'+n+'</span></button>';
