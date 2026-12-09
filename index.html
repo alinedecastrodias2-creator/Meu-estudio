@@ -109,6 +109,19 @@ h4.mini{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(
 :root[data-theme="dark"] .btn.btn-wa{background:#24422a;border-color:#376040;color:#eaf6e8}
 :root[data-theme="dark"] .btn.btn-voice{background:#4a2326;border-color:#6d3438;color:#fbe6e6}
 .sum.next b{font-size:1rem;line-height:1.25}
+.stdot{width:34px;height:34px;border-radius:50%;border:2px solid #f2b8c6;background:#fff;cursor:pointer;padding:0;position:relative;flex:0 0 auto;transition:background .15s,border-color .15s}
+.stdot::after{content:"";position:absolute;inset:0;margin:auto;width:12px;height:12px;border-radius:50%;background:#e8355a;transition:transform .15s}
+.stdot:hover,.stdot[aria-expanded=true]{background:#ffe6ec;border-color:#e8355a}
+.stdot[aria-expanded=true]::after{transform:scale(1.25)}
+.stpop{position:fixed;z-index:9999;min-width:230px;background:#fff;border:1px solid #f1d3db;border-radius:14px;box-shadow:0 12px 32px rgba(120,20,50,.18);padding:6px;display:flex;flex-direction:column;animation:stpopIn .14s ease-out}
+@keyframes stpopIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.stpop-h{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#9a6070;padding:6px 10px 4px}
+.stpop-i{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;border-radius:10px;padding:10px;font:inherit;font-size:.95rem;color:#2a1a20;cursor:pointer}
+.stpop-i:hover,.stpop-i:focus-visible{background:#ffeef2;outline:none}
+.stpop-i.cur{font-weight:700;color:#c0203f}
+.stpop-i small{font-weight:400;color:#9a6070}
+.stpop-d{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:#bbb}
+.stpop-i.s-pendente .stpop-d{background:#f0a020}.stpop-i.s-pronto .stpop-d{background:#e8355a}.stpop-i.s-gravado .stpop-d{background:#7b61ff}.stpop-i.s-editado .stpop-d{background:#2a8cff}.stpop-i.s-publicado .stpop-d{background:#22a55a}
 .nav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;overflow-x:auto;margin:4px 0 12px}
 .nav button{flex:1 0 auto;border:0;background:none;border-radius:9px;padding:9px 12px;font-weight:600;font-size:.88rem;color:var(--ink-soft);white-space:nowrap}
 .nav button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
@@ -1009,7 +1022,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
         <select id="f_format" required><option>Reels dinâmico</option><option>Reels estático</option></select></div>
       <div class="field"><label for="f_status">Etapa <span class="req">(obrigatório)</span></label><select id="f_status" required></select></div>
     </div>
-    <div class="field"><label for="f_pillar">Pilar</label><select id="f_pillar"><option value="">Sem pilar</option><option value="saude">Saúde educativa</option><option value="faculdade">Faculdade e humor</option><option value="treino">Treino e motivação</option><option value="pessoal">Pessoal</option></select><span class="hint">Usado no calendário de pilares, em Instagram → Pilares.</span></div>
+    <div class="field" hidden style="display:none"><label for="f_pillar">Pilar</label><select id="f_pillar"><option value="">Sem pilar</option><option value="saude">Saúde educativa</option><option value="faculdade">Faculdade e humor</option><option value="treino">Treino e motivação</option><option value="pessoal">Pessoal</option></select><span class="hint">Usado no calendário de pilares, em Instagram → Pilares.</span></div>
     <div class="field"><label for="f_theme">Tema <span class="req">(obrigatório)</span></label><input id="f_theme" required maxlength="60" placeholder="Escreva um tema novo ou toque em um já usado"><div class="chips" id="themeChips" aria-label="Temas já usados"></div></div>
     <datalist id="themeList"></datalist>
     <div class="diff"><span class="dl">Dificuldade da gravação <span class="req">(obrigatório)</span></span><div class="dgrp" data-diff="recLevel"><button type="button" class="dbox" data-level="facil" aria-pressed="false"><i></i>Fácil</button><button type="button" class="dbox" data-level="medio" aria-pressed="false"><i></i>Médio</button><button type="button" class="dbox" data-level="dificil" aria-pressed="false"><i></i>Difícil</button></div></div>
@@ -1741,6 +1754,38 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     await put(it);
     toast("Movido para "+BYKEY[it.status].label.toLowerCase()+".",undoPut(prev));
   }
+  async function moveTo(id,k){
+    if(!items[id]||!BYKEY[k]) return;
+    var prev=snap(items[id]), it=normalize(items[id]);
+    if(it.status===k) return;
+    it.status=k; it.updatedAt=Date.now();
+    if(k==="publicado"&&!it.publishAt) it.publishAt=toInput(new Date());
+    delete sel[id];
+    await put(it);
+    toast("Movido para "+BYKEY[k].tab+".",undoPut(prev));
+  }
+  function closeStMenu(){ var p=document.getElementById("stPop"); if(p) p.remove(); document.querySelectorAll(".stdot[aria-expanded=true]").forEach(function(b){b.setAttribute("aria-expanded","false");}); }
+  function openStMenu(btn,id){
+    var was=btn.getAttribute("aria-expanded")==="true"; closeStMenu(); if(was||!items[id]) return;
+    var cur=items[id].status, p=document.createElement("div");
+    p.id="stPop"; p.className="stpop"; p.setAttribute("role","menu");
+    p.innerHTML='<div class="stpop-h">Mover para</div>'+STATUS.map(function(s){
+      return '<button type="button" role="menuitem" class="stpop-i s-'+s.k+(s.k===cur?" cur":"")+'" data-stmove="'+s.k+'" data-stid="'+esc(id)+'"><span class="stpop-d"></span>'+esc(s.tab)+(s.k===cur?' <small>(aqui)</small>':"")+'</button>';
+    }).join("");
+    document.body.appendChild(p);
+    var r=btn.getBoundingClientRect(), w=p.offsetWidth, h=p.offsetHeight;
+    var left=Math.min(Math.max(8,r.left), window.innerWidth-w-8);
+    var top=r.bottom+6; if(top+h>window.innerHeight-8) top=Math.max(8,r.top-h-6);
+    p.style.left=left+"px"; p.style.top=top+"px";
+    btn.setAttribute("aria-expanded","true");
+  }
+  document.addEventListener("click",function(e){
+    var m=e.target.closest("[data-stmove]");
+    if(m){ var id=m.dataset.stid, k=m.dataset.stmove; closeStMenu(); moveTo(id,k); return; }
+    if(!e.target.closest("#stPop")&&!e.target.closest(".stdot")) closeStMenu();
+  });
+  window.addEventListener("scroll",closeStMenu,true);
+  window.addEventListener("resize",closeStMenu);
   function fillThemeList(){ $("#themeList").innerHTML=themes().map(function(t){return '<option value="'+esc(t)+'">';}).join(""); }
   function updateCounters(){
     $("#capCount").textContent=$("#f_caption").value.length+" de 2200 caracteres";
@@ -1888,7 +1933,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
       '<div class="dates">'+ds+'</div>'+
       (snip?'<p class="snip">'+esc(snip)+(snip.length>=150?"…":"")+'</p>':"")+
       pick+
-      '<div class="row">'+btns+'<button class="btn small" data-act="edit">Abrir</button></div>'+
+      '<div class="row">'+btns+'<button class="btn small" data-act="edit">Abrir</button><button type="button" class="stdot" data-act="stmenu" aria-haspopup="menu" aria-expanded="false" title="Mudar etapa" aria-label="Mudar etapa do vídeo"></button></div>'+
     '</article>';
   }
   function videoList(){
@@ -2762,6 +2807,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     var a=T.closest("[data-act]"); if(a){
       var card=a.closest("[data-id]"); if(!card) return; var id=card.dataset.id, act=a.dataset.act;
       if(act==="advance") advance(id);
+      else if(act==="stmenu") openStMenu(a,id);
       else openEditor(id);
     }
   });
@@ -4079,7 +4125,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     ["hoje",[["hoje","Início"]]],
     ["videos",[["videos","Lista"],["dificuldade","Por dificuldade"]]],
     ["criar",[["banco","Banco de roteiros"],["criar","Roteiro e legenda"],["voz","Minha voz"]]],
-    ["instagram",[["metricas","Métricas"],["seguidores","Seguidores"],["perfilig","Perfil"],["respostas","Respostas prontas"],["pilares","Pilares"]]],
+    ["instagram",[["seguidores","Seguidores"]]],
     ["biblioteca",[["materiais","Materiais"],["inspiracao","Datas especiais"]]]
   ];
   function groupOf(s){ for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i][1].some(function(x){return x[0]===s;})) return GROUPS[i]; } return null; }
