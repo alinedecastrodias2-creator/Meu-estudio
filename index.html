@@ -923,7 +923,10 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
 :root[data-theme="light"] .sum.t-purple{background:#ffe6ea!important}
 :root[data-theme="light"] .sum.t-purple b{color:#c8102e}
 .summary{grid-template-columns:repeat(3,1fr)}
-#quickAdd{flex-direction:column;align-items:stretch;gap:8px}
+#quickAdd{display:none!important}
+#side .s-new{background:linear-gradient(135deg,#f0215a,#c8143f)!important;color:#fff!important;font-weight:700;border-radius:14px;margin:4px 0 12px;box-shadow:0 8px 20px -8px rgba(200,20,63,.6);transition:transform .15s,box-shadow .15s}
+#side .s-new svg{stroke:#fff!important;stroke-width:2.6}
+#side .s-new:hover{transform:translateY(-1px);box-shadow:0 12px 24px -8px rgba(200,20,63,.7)}
 .qt-l{align-self:flex-start;background:var(--cap-red);color:#fff;font-family:var(--font-cap);font-weight:800;font-size:1rem;padding:5px 12px;border-radius:7px;transform:rotate(-1.2deg);margin:4px 0 2px}
 :root[data-theme="light"] #quickTitle{transition:background .15s,border-color .15s}
 :root[data-theme="light"] #quickTitle:hover{background:#ffeef2;border-color:#f39ab0!important}
@@ -948,6 +951,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
 <body>
 <aside class="side" id="side" aria-label="Seções">
   <div class="sbrand"><span class="brand-logo" data-logo aria-hidden="true"></span>Meu Estúdio</div>
+  <button type="button" class="s-new" data-newvid="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo vídeo</button>
   <button type="button" data-grp="hoje" data-sec="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button type="button" data-grp="videos" data-sec="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2v8l-4-2"/></svg>Vídeos</button>
   <button type="button" data-grp="biblioteca" data-sec="materiais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h4v16H5a1 1 0 0 1-1-1zM9 4h4v16H9zM14.5 5.2l3.8-1 3 14.6-3.8 1z"/></svg>Biblioteca</button>
@@ -2698,8 +2702,8 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     if(!loaded) return;
     if(!syncedOnce){ syncedOnce=true; setTimeout(function(){ runSync(false); },1500); }
     if(sec!=="videos"&&selMode){ selMode=false; delSel={}; }
+    if(/^(comentarios|ideias|seguidores|metricas|perfilig|respostas|pilares)$/.test(sec)) sec="hoje";
     renderNav(); renderSummary(); renderFilter(); syncThemeOn();
-    if(sec==="comentarios"||sec==="ideias") sec="hoje";
     if(sec==="videos"){ renderTabs(); renderVideos(); }
     else if(sec==="hoje") renderHome();
     else if(sec==="roteiro") renderChat();
@@ -4125,7 +4129,6 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     ["hoje",[["hoje","Início"]]],
     ["videos",[["videos","Lista"],["dificuldade","Por dificuldade"]]],
     ["criar",[["banco","Banco de roteiros"],["criar","Roteiro e legenda"],["voz","Minha voz"]]],
-    ["instagram",[["seguidores","Seguidores"]]],
     ["biblioteca",[["materiais","Materiais"],["inspiracao","Datas especiais"]]]
   ];
   function groupOf(s){ for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i][1].some(function(x){return x[0]===s;})) return GROUPS[i]; } return null; }
@@ -4650,9 +4653,8 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
       (sampleFn?'':'<p class="b-note">Por aqui a ideia fica só anotada. Para a IA escrever o roteiro, abra o Meu Estúdio pelo Claude.</p><a class="oc" href="'+CLAUDE_URL+'" target="_blank" rel="noopener">Abrir no Claude, com IA'+IC_SEND+'</a>')+'</section>';
     var ideas=ideasNoScript(), drafts=ideas.filter(function(x){return x.aiDraft&&x.aiDraft.script;}), writing=ideas.filter(function(x){return !(x.aiDraft&&x.aiDraft.script)&&(genningId===x.id||draftCur===x.id||draftQ.indexOf(x.id)>=0||(rotBusy&&rotId===x.id));});
     var stuck=ideas.filter(function(x){return drafts.indexOf(x)<0&&writing.indexOf(x)<0;});
-    h+='<section class="bc s2"><h2 class="capt">Novo VÍDEO</h2><button type="button" class="nv-tile" data-newvid="1"><span class="nv-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="nv-txt"><b>Adicionar vídeo</b><span>Título, tema, dificuldade, material de apoio e roteiro</span></span></button></section>';
     var CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-    var row=function(x,tag,cls){ var p=x.pillar||guessPillar(x); return '<li><button type="button" data-rot="'+esc(x.id)+'"><span class="rl-t"><b>'+esc(x.title)+'</b>'+(p?'<span>'+esc(PNAME[p])+'</span>':'')+'</span><span class="rl-s '+cls+'">'+tag+'</span>'+CHEV+'</button></li>'; };
+    var row=function(x,tag,cls){ return '<li><button type="button" data-rot="'+esc(x.id)+'"><span class="rl-t"><b>'+esc(x.title)+'</b></span><span class="rl-s '+cls+'">'+tag+'</span>'+CHEV+'</button></li>'; };
     var cards=drafts.map(function(x){ return row(x,"Revisar","rev"); })
       .concat(writing.map(function(x){ return '<li><div class="rl-w"><span class="rl-t"><b>'+esc(x.title)+'</b><span><span class="spin"></span>Escrevendo roteiro…</span></span></div></li>'; }))
       .concat(stuck.map(function(x){ return row(x,"Sem roteiro",""); }));
@@ -4660,7 +4662,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     h+='<section class="bc s2"><div class="bc-h"><h2 class="capt">Roteiros PRONTOS</h2>'+(sampleFn&&!sugBusy&&sugPending().length<SUG_N?'<button type="button" class="bc-link" data-sugfill="1">Completar sugestões</button>':'')+'</div><p class="ic-s" style="margin:-4px 0 12px">'+SUG_N+' roteiros que a IA sugere com base nos seus títulos, mais os que você pediu no Gerar roteiro. Aprove e ele vai para Vídeos → Prontos para gravar.</p>'+
       (cards.length?'<ul class="rl">'+cards.join("")+'</ul>':'<div class="rp-empty">'+(sampleFn?'Nenhum roteiro esperando.':'As sugestões da IA aparecem quando você abre o Meu Estúdio pelo Claude.')+'</div>')+'</section>';
     setTimeout(function(){ fillSuggestions(false); },600);
-    h+=followersCard()+metaCard()+'</div>';
+    h+=metaCard().replace(/^<section /,'<section style="grid-column:1/-1" ')+'</div>';
     $("#view").innerHTML=h;
   }
 
