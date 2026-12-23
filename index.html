@@ -1881,7 +1881,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     var extra=["ideias","materiais","dificuldade","ganchos","inspiracao","perfil","lixo"];
     document.querySelectorAll("#bnav [data-sec], #side [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#menuBtn").setAttribute("aria-selected",String(extra.indexOf(sec)>=0));
-    var NAMES={roteiro:"Gerar roteiro",hoje:"Início",seguidores:"Seguidores",criar:"Criar",comentarios:"Comentários",pilares:"Pilares",banco:"Banco de roteiros",voz:"Minha voz",perfilig:"Perfil do Instagram",respostas:"Respostas prontas",videos:"Vídeos",ideias:"Ideias",agenda:"Agenda",metricas:"Métricas",dificuldade:"Por dificuldade",ganchos:"Ganchos e Temas",inspiracao:"Datas especiais",materiais:"Materiais de apoio",perfil:"Meu perfil",lixo:"Lixo"};
+    var NAMES={roteiro:"Gerar roteiro",hoje:"Início",seguidores:"Seguidores",criar:"Criar",comentarios:"Comentários",pilares:"Pilares",banco:"Banco de roteiros",voz:"Minha voz",perfilig:"Perfil do Instagram",respostas:"Respostas prontas",videos:"Vídeos",sugestoes:"Roteiros da IA",ideias:"Ideias",agenda:"Agenda",metricas:"Métricas",dificuldade:"Por dificuldade",ganchos:"Ganchos e Temas",inspiracao:"Datas especiais",materiais:"Materiais de apoio",perfil:"Meu perfil",lixo:"Lixo"};
     $("#topTitle").textContent=NAMES[sec]||""; document.body.dataset.page=sec;
     document.querySelectorAll("#moreList [data-sec]").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.sec===sec)); });
     $("#addArea").style.display = sec==="videos"?"block":"none";
@@ -2703,7 +2703,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     if(/^(hoje|comentarios|ideias|seguidores|metricas|perfilig|respostas|pilares)$/.test(sec)) sec="videos";
     renderNav(); renderSummary(); renderFilter(); syncThemeOn();
     if(sec==="videos"){ renderTabs(); renderVideos(); }
-    else if(sec==="hoje") renderHome();
+    else if(sec==="sugestoes") renderSugestoes();
     else if(sec==="roteiro") renderChat();
     else if(sec==="seguidores") renderSeguidores();
     else if(sec==="criar") renderCriar();
@@ -4124,7 +4124,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
 
   /* ---------- grupos e subabas ---------- */
   var GROUPS=[
-    ["videos",[["videos","Lista"],["dificuldade","Por dificuldade"]]],
+    ["videos",[["videos","Lista"],["sugestoes","Roteiros da IA"],["dificuldade","Por dificuldade"]]],
     ["criar",[["banco","Banco de roteiros"],["criar","Roteiro e legenda"],["voz","Minha voz"]]],
     ["biblioteca",[["materiais","Materiais"],["inspiracao","Datas especiais"]]]
   ];
@@ -4536,7 +4536,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
       var it=items[rotId]; if(!it) return; var d2=readEdits(), prev=snap(it), n=normalize(it);
       var cap=String(d2.caption||""), tags=d2.hashtags||""; var m2=cap.match(/\n\n((?:#\S+\s*)+)$/); if(m2){ tags=m2[1].trim(); cap=cap.slice(0,m2.index); }
       n.hook=String(d2.hook||"").trim(); n.script=String(d2.script||"").trim()+(d2.onscreen?"\n\nTEXTO NA CAPA: "+d2.onscreen:""); n.caption=cap.trim(); n.hashtags=String(tags).trim(); n.status="pronto"; n.updatedAt=Date.now(); if(!n.pillar) n.pillar=d2.pillar||guessPillar(n); n.aiDraft=null; n.aiApproved=true;
-      await put(n); toast("Aprovado! Foi para Vídeos → Prontos para gravar.",undoPut(prev)); rtEdit=false; rtRej=false; rotId=null; sec="hoje"; render(); window.scrollTo(0,0); return;
+      await put(n); toast("Aprovado! Foi para Vídeos → Prontos para gravar.",undoPut(prev)); rtEdit=false; rtRej=false; rotId=null; sec="sugestoes"; render(); window.scrollTo(0,0); return;
     }
   });
 
@@ -4640,14 +4640,9 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
   }
 
   /* ---- Início ---- */
-  function renderHome(){
-    var ae=document.activeElement; if(ae&&$("#view").contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)&&$("#view").dataset.vsec==="hoje") return; $("#view").dataset.vsec="hoje";
-    var now=new Date(), hr=now.getHours(), greet=hr<12?"Bom dia!":hr<18?"Boa tarde!":"Boa noite!";
-    var dt=new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"numeric",month:"long"}).format(now);
-    var h='<div class="dh"><p class="dh-d">'+esc(dt)+'</p><h1 class="dh-t">'+greet+'</h1></div><div class="bento">';
-    h+='<section class="b-hero s2"><h2 class="capt">Gerar ROTEIRO</h2><p>Conte a ideia do vídeo do jeito que vier: assunto, tom, duração. A IA escreve e vocês ajustam juntas, como numa conversa.</p>'+
-      '<form class="gf" id="genForm" autocomplete="off"><textarea id="genCtx" rows="2" maxlength="1200" placeholder="Conte a ideia do vídeo…" aria-label="Ideia do vídeo">'+esc(genDraft)+'</textarea><div class="gf-a">'+micHtml("#genCtx","Falar a ideia")+'<button type="submit" class="gf-go">'+(sampleFn?"Gerar roteiro":"Anotar ideia")+IC_SEND+'</button></div></form>'+
-      (sampleFn?'':'<p class="b-note">Por aqui a ideia fica só anotada. Para a IA escrever o roteiro, abra o Meu Estúdio pelo Claude.</p><a class="oc" href="'+CLAUDE_URL+'" target="_blank" rel="noopener">Abrir no Claude, com IA'+IC_SEND+'</a>')+'</section>';
+  function renderSugestoes(){
+    $("#view").dataset.vsec="sugestoes";
+    var h='<div class="bento">';
     var ideas=ideasNoScript(), drafts=ideas.filter(function(x){return x.aiDraft&&x.aiDraft.script;}), writing=ideas.filter(function(x){return !(x.aiDraft&&x.aiDraft.script)&&(genningId===x.id||draftCur===x.id||draftQ.indexOf(x.id)>=0||(rotBusy&&rotId===x.id));});
     var stuck=ideas.filter(function(x){return drafts.indexOf(x)<0&&writing.indexOf(x)<0;});
     var CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -4656,10 +4651,10 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
       .concat(writing.map(function(x){ return '<li><div class="rl-w"><span class="rl-t"><b>'+esc(x.title)+'</b><span><span class="spin"></span>Escrevendo roteiro…</span></span></div></li>'; }))
       .concat(stuck.map(function(x){ return row(x,"Sem roteiro",""); }));
     if(sugBusy) cards.push('<li><div class="rl-w"><span class="rl-t"><b>Novas sugestões</b><span><span class="spin"></span>A IA está escrevendo roteiros com base nos seus títulos…</span></span></div></li>');
-    h+='<section class="bc s2"><div class="bc-h"><h2 class="capt">Roteiros PRONTOS</h2>'+(sampleFn&&!sugBusy&&sugPending().length<SUG_N?'<button type="button" class="bc-link" data-sugfill="1">Completar sugestões</button>':'')+'</div><p class="ic-s" style="margin:-4px 0 12px">'+SUG_N+' roteiros que a IA sugere com base nos seus títulos, mais os que você pediu no Gerar roteiro. Aprove e ele vai para Vídeos → Prontos para gravar.</p>'+
+    h+='<section class="bc s2"><div class="bc-h"><h2 class="capt">Roteiros PRONTOS</h2>'+(sampleFn&&!sugBusy&&sugPending().length<SUG_N?'<button type="button" class="bc-link" data-sugfill="1">Completar sugestões</button>':'')+'</div><p class="ic-s" style="margin:-4px 0 12px">'+SUG_N+' roteiros que a IA sugere com base nos seus títulos. Aprove e ele vai para Lista → Prontos para gravar.</p>'+
       (cards.length?'<ul class="rl">'+cards.join("")+'</ul>':'<div class="rp-empty">'+(sampleFn?'Nenhum roteiro esperando.':'As sugestões da IA aparecem quando você abre o Meu Estúdio pelo Claude.')+'</div>')+'</section>';
     setTimeout(function(){ fillSuggestions(false); },600);
-    h+=metaCard().replace(/^<section /,'<section style="grid-column:1/-1" ')+'</div>';
+    h+='</div>';
     $("#view").innerHTML=h;
   }
 
@@ -4670,7 +4665,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     if(!sampleFn||!loaded||sugBusy) return;
     var falta=SUG_N-sugPending().length; if(falta<=0) return;
     if(!force&&Date.now()-sugLast<5*60000) return;
-    sugBusy=true; sugLast=Date.now(); if(sec==="hoje") render();
+    sugBusy=true; sugLast=Date.now(); if(sec==="sugestoes") render();
     try{
       var mine=active().map(function(x){return x.title;}).slice(0,60).join("; ");
       var out=await sampleFn.json(scriptPrompt(falta,"Sugira "+falta+" vídeos NOVOS para ela gravar, inspirados nos títulos que ela já tem (mesmos assuntos e estilo, mas com outro ângulo, outro mito, outra reação ou outro mecanismo do corpo). Títulos dela: "+mine+". Cada um com título curto e roteiro completo."),{cache:false});
@@ -4680,9 +4675,9 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
         ni.aiDraft={hook:String(o.hook||""),onscreen:String(o.onscreen||""),script:String(o.script),caption:String(o.caption||""),hashtags:String(o.hashtags||""),at:Date.now()};
         ni.pillar=PNAME[o.pillar]?o.pillar:guessPillar(ni); ni.createdAt=Date.now()-i; await put(ni); }
     }catch(e){ var m=sampleErr(e); if(m&&force) toast(m); }
-    sugBusy=false; if(sec==="hoje") render();
+    sugBusy=false; if(sec==="sugestoes") render();
   }
-  setInterval(function(){ if(sec==="hoje") fillSuggestions(false); },20000);
+  setInterval(function(){ if(sec==="sugestoes") fillSuggestions(false); },20000);
 
   /* ---- conversa do roteiro ---- */
   function scriptHtml(s){ return esc(s).replace(/\[([^\]\n]{1,16})\]/g,'<span class="ts">$1</span>'); }
@@ -4700,14 +4695,14 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
     return h+'</article>';
   }
   function renderChat(){
-    var it=items[rotId]; if(!it){ sec="hoje"; render(); return; }
+    var it=items[rotId]; if(!it){ sec="sugestoes"; render(); return; }
     var ae=document.activeElement; if(ae&&$("#view").contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)&&$("#view").dataset.vsec==="roteiro"&&$("#view").dataset.rot===rotId) return;
     $("#view").dataset.vsec="roteiro"; $("#view").dataset.rot=rotId;
     var d=curDraft()||{}, p=it.pillar||guessPillar(it), msgs=chatOf(it);
     if(!msgs.length){ msgs=[{r:"u",t:it.ctx||it.title}]; if(d.script) msgs.push({r:"ai",d:snapD(d)}); }
     var lastAi=-1; msgs.forEach(function(m,i){ if(m.r==="ai") lastAi=i; });
     if(lastAi<0&&d.script){ msgs.push({r:"ai",d:snapD(d)}); lastAi=msgs.length-1; }
-    var h='<div class="ch-top"><button type="button" class="ch-back" data-sec="videos" aria-label="Voltar aos Vídeos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><span class="hint">'+(it.status==="pronto"?"Roteiro aprovado":"Gerar roteiro")+'</span><h2>'+esc(it.title)+'</h2></div></div><div class="chat">';
+    var h='<div class="ch-top"><button type="button" class="ch-back" data-sec="sugestoes" aria-label="Voltar aos Roteiros da IA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><span class="hint">'+(it.status==="pronto"?"Roteiro aprovado":"Gerar roteiro")+'</span><h2>'+esc(it.title)+'</h2></div></div><div class="chat">';
     var take=0;
     msgs.forEach(function(m,i){
       if(m.r==="u") h+='<div class="bub u">'+esc(m.t||"")+'</div>';
@@ -4760,7 +4755,7 @@ body[data-page="videos"] #view .empty{background:#fff;border:0}
   document.addEventListener("click",async function(e){
     var T=e.target, b;
     if((b=T.closest("[data-mic]"))){ e.preventDefault(); if(mic8){ var same=mic8Sel===b.dataset.mic; stopMic8(); if(same) return; } startMic8(b.dataset.mic,b); return; }
-    if((b=T.closest("[data-rtdiscard]"))){ if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Toque de novo para descartar"; return; } var did=rotId; rotId=null; sec="hoje"; var sn=await removeVideos([did]); render(); window.scrollTo(0,0); if(sn&&sn.length) toast("Ideia descartada.",function(){return restoreVideos(sn);}); return; }
+    if((b=T.closest("[data-rtdiscard]"))){ if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Toque de novo para descartar"; return; } var did=rotId; rotId=null; sec="sugestoes"; var sn=await removeVideos([did]); render(); window.scrollTo(0,0); if(sn&&sn.length) toast("Ideia descartada.",function(){return restoreVideos(sn);}); return; }
     if(T.closest("[data-sugfill]")){ fillSuggestions(true); return; }
     if(T.closest("[data-newvid]")){ stopMic8(); openNewDraft(); return; }
     if(T.closest("[data-rot]")){ rtEdit=false; rtRej=false; askDraft=""; editBuf={}; return; }
